@@ -183,6 +183,7 @@ fieldset.elbox legend{color:var(--accent);font-weight:600;padding:0 6px}
     <button data-l="pt" title="Português">PT</button>
     <button data-l="en" title="English">EN</button>
     <button data-l="es" title="Español">ES</button>
+    <button data-l="id" title="Bahasa Indonesia">ID</button>
   </div>
 </header>
 <main>
@@ -481,6 +482,79 @@ const MOD_VER = "DW2O 1.3.0";
   sk({n:"Fly Bullet", d:"Shoots the picked foe", x:"1 hit in 10 deals double damage", t:"Attack", c:"Dano / condição especial", a:"One Enemy", mp:30, p:90, e:"Darkness", st:"Mega"});
   sk({n:"Darkness Aura", d:"Darkness aura on all allies", x:"BeelStarmon gets it when she digivolves or is born from DNA (effect not detailed in the patch notes)", t:"Assist", c:"Buff", a:"All Allies", mp:24, p:0, e:"Darkness", st:"Mega"});
 })();
+// ---------- ATUALIZAÇÕES DO MOD DW2O 1.4.2 → 1.6.1 + evento Renamon Hunt (https://dw2o.cc/patches/) ----------
+// Poder das skills: o mod mostra o dobro da escala da planilha (Vulcan's Hammer: 22,5 aqui = 45 no mod).
+// Por isso os poderes do mod entram aqui divididos por 2, e o valor do mod fica escrito na nota da skill.
+// Valores que as notas não dão ficam "?" (especialidade, MP/poder de algumas skills, faixas de DP não citadas = 0+).
+const DNA_SWAP = {};   // resultado normal -> [DP mínimo do filho, resultado no lugar] (1.5.8)
+(function applyMod2(){
+  const idx = n => DATA.names.indexOf(n);
+  const add = (n, st, ty, sp, sk, ver, note) => { DATA.names.push(n); DATA.digis.push({n, st, ty, sp, id:"—", sk, mod:ver, note}); };
+  const ev = (a,b,mn,mx,ver) => { const e=[a,b,mn,mx]; e.mod=ver; DATA.evos.push(e); };
+  const sk = o => DATA.skills.push(Object.assign({x:null}, o));
+  const fixSk = (n, o) => Object.assign(DATA.skills.find(s=>s.n===n)||{}, o);
+  const fus = (r, a, b) => { const ri=idx(r), ai=idx(a), bi=idx(b);
+    const f = DATA.fus.find(([,x,y])=>(x===ai&&y===bi)||(x===bi&&y===ai)); if (f) f[0]=ri; else DATA.fus.push([ri,ai,bi]); };
+
+  // skills da 1.3.0 na escala do guia + mudanças da 1.5.1
+  fixSk("Darkness Wave", {p:30, mp:30, d:"Hits harder foes with more ATK than your Digimon. Poisons 1 time in 3", x:"+1% damage for every 1% of ATK difference, up to +50%. Mod: power 60, MP 30 (was 40 until 1.5.1)"});
+  fixSk("Double Impact", {p:45, x:"Never hits the same foe twice. Mod: power 90"});
+  fixSk("Fly Bullet", {p:45, x:"1 hit in 10 deals double damage. Mod: power 90"});
+  fixSk("Vulcan's Hammer", {p:27.5, mod:"DW2O 1.5.1", x:"Mod: power 55 (was 45)"});
+
+  // 1.6.0: Gundramon
+  add("Gundramon", "Mega", "Virus", "Machine", "Der Blitz", "DW2O 1.6.0",
+    {pt:"Também aparece selvagem nos domínios (20% mais raro que outros Megas Virus) e pode liderar o grupo do chefe.",
+     en:"Also found wild in domains (20% rarer than other Virus Megas) and can lead the boss party.",
+     es:"También aparece salvaje en los dominios (20% más raro que otros Mega Virus) y puede liderar el grupo del jefe."});
+  ev("Gigadramon","Gundramon",0,null,"DW2O 1.6.0");
+  sk({n:"Der Blitz", d:"Deals 30% more damage when the target's Defense is raised", x:"Guard does not count as raised Defense. Mod: power 90", t:"Attack", c:"Dano / condição especial", a:"One Enemy", mp:30, p:45, e:"Machine", st:"Mega", mod:"DW2O 1.6.0"});
+
+  // 1.5.4 / evento: linha do Renamon
+  const RN = "DW2O 1.5.4";
+  add("Renamon", "Rookie", "Data", "?", "Diamond Storm", RN);
+  add("Kyubimon", "Champion", "Data", "Fire", "Fox Tail Inferno", RN);
+  add("Taomon", "Ultimate", "Data", "Darkness", "Talisman of Light", RN);
+  add("Sakuyamon", "Mega", "Data", "?", "Amethyst Wind", RN);
+  add("Sakuyamon MM", "Mega", "Data", "?", "Amethyst Mandala", RN,
+    {pt:"Miko Mode. Selvagem raro nos domínios.", en:"Miko Mode. Rare wild in domains.", es:"Miko Mode. Salvaje raro en los dominios."});
+  ev("Renamon","Kyubimon",0,null,RN); ev("Kyubimon","Taomon",0,null,RN);
+  ev("Taomon","Sakuyamon",0,19,RN); ev("Taomon","Sakuyamon MM",20,null,RN);
+  sk({n:"Diamond Storm", d:"Crystal shards hit all foes", x:"Mod: Pow 15 (in-game description)", t:"Attack", c:"Dano", a:"All Enemies", mp:8, p:7.5, e:"None", st:"Rookie", mod:RN});
+  sk({n:"Fox Tail Inferno", d:"Kyubimon's fire attack", x:"Power and MP not given in the patch notes", t:"Attack", c:"Dano", a:"?", mp:"?", p:"?", e:"Fire", st:"Champion", mod:RN});
+  sk({n:"Talisman of Light", d:"A hit removes one raised stat of the foe (DEF, then ATK, then SPD)", x:"A miss removes nothing. Does not remove Invincibility, Invisibility, Hung On Death or element rays. Mod: power 75", t:"Attack", c:"Remoção / reset de buffs e debuffs", a:"One Enemy", mp:20, p:37.5, e:"?", st:"Ultimate", mod:"DW2O 1.5.7"});
+  sk({n:"Amethyst Wind", d:"Hits all foes", x:"No extra effect. Mod: power 85", t:"Attack", c:"Dano", a:"All Enemies", mp:70, p:42.5, e:"?", st:"Mega", mod:"DW2O 1.5.7"});
+  sk({n:"Amethyst Mandala", d:"Cures Poison, Paralysis, Confusion, Seal and Rot, and restores lowered ATK/DEF/SPD on all allies", x:"Each ally gets a ward for 3 rounds (2 in PvP) that blocks the next status or stat-down; damage still goes through. Only skill that clears Rot", t:"Assist", c:"Cura de status", a:"All Allies", mp:100, p:0, e:"?", st:"Mega", mod:"DW2O 1.5.7"});
+
+  // 1.5.0: Omnimon Zwart (fusão com item, não é evolução por DP)
+  add("Omnimon Zwart", "Mega", "Vaccine", "?", null, "DW2O 1.5.0",
+    {pt:"Obtido na aba Fuse do Digivolver: Omnimon Lv. 31+ e 1 Zwart Blade (só cai do chefe Omnimon Zwart). Dá +40 HP, +40 MP, +10 ATK, +10 DEF.",
+     en:"Made in the Digivolver's Fuse tab: Omnimon Lv. 31+ and 1 Zwart Blade (dropped only by the Omnimon Zwart boss). Gives +40 HP, +40 MP, +10 ATK, +10 DEF.",
+     es:"Se obtiene en la pestaña Fuse del Digivolver: Omnimon Lv. 31+ y 1 Zwart Blade (solo cae del jefe Omnimon Zwart). Da +40 HP, +40 MP, +10 ATK, +10 DEF."});
+
+  // DNA da linha das trevas (1.5.5): filho um estágio abaixo do pai mais baixo
+  const DK = {BlackGatomon:1, LadyDevimon:2, Beelzemon:3, BeelStarmon:3}, DKOUT = ["","Gazimon","BlackGatomon","LadyDevimon"];
+  const dk = Object.keys(DK);
+  for (let i=0;i<dk.length;i++) for (let j=i;j<dk.length;j++) fus(DKOUT[Math.min(DK[dk[i]],DK[dk[j]])], dk[i], dk[j]);
+  // DNA da linha do Renamon (1.5.7); Renamon não é pai
+  const RL = {Kyubimon:1, Taomon:2, Sakuyamon:3, "Sakuyamon MM":3}, RLOUT = ["","Renamon","Kyubimon","Taomon"];
+  const rl = Object.keys(RL);
+  for (let i=0;i<rl.length;i++) for (let j=i;j<rl.length;j++) fus(RLOUT[Math.min(RL[rl[i]],RL[rl[j]])], rl[i], rl[j]);
+  // H-Kabuterimon com Mega Data (1.4.4 e 1.5.7)
+  ["Rosemon","Gryphonmon"].forEach(m=>fus("MegaSeadramon","H-Kabuterimon",m));
+  ["P-Mamemon","SaberLeomon","Baihumon","M-Garurumon"].forEach(m=>fus("MetalMamemon","H-Kabuterimon",m));
+  // 1.5.8: resultados que mudam com o DP do filho
+  Object.assign(DNA_SWAP, {Devimon:[10,"BlackGatomon"], Myotismon:[15,"LadyDevimon"], Gabumon:[5,"Renamon"], Wizardmon:[10,"Kyubimon"], Piximon:[15,"Taomon"]});
+  // especialidades informadas pelo jogador (05/12/2026), no lugar dos "?" e do que as notas sugeriam
+  const SP = {Renamon:"None", Kyubimon:"Fire", Taomon:"Darkness", Sakuyamon:"None", "Sakuyamon MM":"None",
+    BlackGatomon:"None", LadyDevimon:"Darkness", Beelzemon:"Darkness", BeelStarmon:"Darkness",
+    Gundramon:"Machine", "Omnimon Zwart":"Darkness"};
+  DATA.digis.forEach(d=>{ if (SP[d.n]) d.sp = SP[d.n]; });
+  // podem ser pais de DNA (confirmado pelo jogador), mas os resultados ainda não são conhecidos
+  DATA.digis.forEach(d=>{ if (d.n==="Gundramon" || d.n==="Omnimon Zwart") d.dnaUnknown = true; });
+})();
+const dnaChild = (r, dp) => { const s = DNA_SWAP[DATA.names[r]]; return (s && dp!=null && dp>=s[0]) ? DATA.names.indexOf(s[1]) : r; };
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -748,9 +822,9 @@ const CAT_I18N = {
   "Recuperação de MP":["MP recovery","Recuperación de MP"], "Dano / drenagem de HP":["Damage / HP drain","Daño / drenaje de HP"],
 };
 let LANG = "pt";
-try { const s = localStorage.getItem("dw2guia.lang"); if (I18N[s]) LANG = s; } catch(e) {}
-const T = (k, ...a) => { const v = I18N[LANG][k] ?? I18N.pt[k]; return typeof v === "function" ? v(...a) : v; };
-const cat = c => LANG==="pt" ? c : (CAT_I18N[c]?.[LANG==="en"?0:1] ?? c);
+try { const s = localStorage.getItem("dw2guia.lang"); if (["pt","en","es","id"].includes(s)) LANG = s; } catch(e) {}
+const T = (k, ...a) => { const v = I18N[LANG]?.[k] ?? (LANG==="id" ? I18N.en[k] : undefined) ?? I18N.pt[k]; return typeof v === "function" ? v(...a) : v; };
+const cat = c => LANG==="pt" ? c : (CAT_I18N[c]?.[{en:0,es:1,id:2}[LANG]] ?? CAT_I18N[c]?.[0] ?? c);
 const fmt = n => n.toLocaleString(T("locale"), {useGrouping:"always"});
 
 const STAGES = ["Rookie","Champion","Ultimate","Mega"];
@@ -789,7 +863,7 @@ const stageTag = st => st ? `<span class="tag st-${esc(st)}">${esc(st)}</span>` 
 const link = n => `<a class="dl" data-go="${esc(n)}">${esc(n)}</a>`;
 const linkSt = n => `${link(n)} ${stageTag(D.get(n)?.st)}`;
 // imagens: arquivos em Image/Digimons/<nome>.png (Digimons fora do Digievolution Chart não têm imagem)
-const IMGS = new Set(["AeroVeedramon","Agumon","Airdramon","Akatorimon","Andromon","Angemon","Angewomon","Apemon","Baihumon","Bakemon","Betamon","Birdramon","Biyomon","Blossomon","BlueMeramon","Boltmon","Candlemon","Centarumon","Cherrymon","ClearAgumon","Clockmon","Coelamon","Crabmon","Cyclonemon","Darkrizamon","Datamon","Deltamon","DemiDevimon","Deramon","Devidramon","Devimon","Diaboromon","Digitamamon","Dokunemmon","Dolphmon","Dragomon","Drimogemon","D-Tyrannomon","Elecmon","Etemon","ExTyrannomon","Flamedramon","Flarerizamon","Floramon","Flymon","Frigimon","Gabumon","Garbagemon","Garudamon","Garurumon","Gatomon","Gazimon","Gekomon","Gesomon","Gigadramon","Giromon","Gizamon","Goburimon","Gomamon","Gotsumon","GranKuwagamon","Greymon","Gryphonmon","Guardromon","Gururumon","Hagurumon","H-Kabuterimon","Hyogamon","IceDevimon","Icemon","I-dramon","Ikkakumon","Jijimon","J-Mojyamon","Kabuterimon","Kimeramon","Kiwimon","Kokatorimon","Kunemon","Kuwagamon","Leomon","Lillymon","Machinedramon","MagnaAngemon","Magnadramon","Mamemon","Mammothmon","MarineAngemon","MarineDevimon","MasterTyrannomon","Megadramon","MegaSeadramon","Meramon","MetalEtemon","MetalGreymon","MetalMamemon","MetalTyrannomon","Meteormon","M-Garurumon","M-Kabuterimon","Mojyamon","Monochromon","Monzaemon","MoriShellmon","M-Seadramon","MudFrigimon","Mushroomon","Myotismon","Nanimon","N-Drimogemon","Ninjamon","Numemon","Octomon","Ogremon","Okuwamon","Omnimon","Otamamon","Palmon","Panjyamon","Patamon","Penguinmon","Phantomon","Phoenixmon","Piddomon","Pierrotmon","Piximon","P-Mamemon","Preciomon","P-Sukamon","Pukumon","Pumpkinmon","Puppetmon","Raidramon","Raremon","RedVegiemon","Rosemon","Saberdramon","SaberLeomon","SandYanmamon","Scorpiomon","Seadramon","Seraphimon","Shellmon","ShimaUnimon","ShogunGekomon","SkullGreymon","SkullMeramon","S-Mammothmon","SnowAgumon","SnowGoburimon","Soulmon","Starmon","Sukamon","Syakomon","Tankmon","Tapirmon","Tekkamon","Tentomon","Tinmon","Togemon","Tortomon","ToyAgumon","Triceramon","Tsukaimon","Tuskmon","Tyrannomon","Unimon","Vademon","Veedramon","Veemon","Vegiemon","Vermilimon","V-Myotismon","WarGreymon","WaruMonzaemon","WaruSeadramon","WereGarurumon","Whamon","Wizardmon","Woodmon","Yanmamon","Zudomon","BlackGatomon","LadyDevimon","Beelzemon","BeelStarmon"]);
+const IMGS = new Set(["AeroVeedramon","Agumon","Airdramon","Akatorimon","Andromon","Angemon","Angewomon","Apemon","Baihumon","Bakemon","Betamon","Birdramon","Biyomon","Blossomon","BlueMeramon","Boltmon","Candlemon","Centarumon","Cherrymon","ClearAgumon","Clockmon","Coelamon","Crabmon","Cyclonemon","Darkrizamon","Datamon","Deltamon","DemiDevimon","Deramon","Devidramon","Devimon","Diaboromon","Digitamamon","Dokunemmon","Dolphmon","Dragomon","Drimogemon","D-Tyrannomon","Elecmon","Etemon","ExTyrannomon","Flamedramon","Flarerizamon","Floramon","Flymon","Frigimon","Gabumon","Garbagemon","Garudamon","Garurumon","Gatomon","Gazimon","Gekomon","Gesomon","Gigadramon","Giromon","Gizamon","Goburimon","Gomamon","Gotsumon","GranKuwagamon","Greymon","Gryphonmon","Guardromon","Gururumon","Hagurumon","H-Kabuterimon","Hyogamon","IceDevimon","Icemon","I-dramon","Ikkakumon","Jijimon","J-Mojyamon","Kabuterimon","Kimeramon","Kiwimon","Kokatorimon","Kunemon","Kuwagamon","Leomon","Lillymon","Machinedramon","MagnaAngemon","Magnadramon","Mamemon","Mammothmon","MarineAngemon","MarineDevimon","MasterTyrannomon","Megadramon","MegaSeadramon","Meramon","MetalEtemon","MetalGreymon","MetalMamemon","MetalTyrannomon","Meteormon","M-Garurumon","M-Kabuterimon","Mojyamon","Monochromon","Monzaemon","MoriShellmon","M-Seadramon","MudFrigimon","Mushroomon","Myotismon","Nanimon","N-Drimogemon","Ninjamon","Numemon","Octomon","Ogremon","Okuwamon","Omnimon","Otamamon","Palmon","Panjyamon","Patamon","Penguinmon","Phantomon","Phoenixmon","Piddomon","Pierrotmon","Piximon","P-Mamemon","Preciomon","P-Sukamon","Pukumon","Pumpkinmon","Puppetmon","Raidramon","Raremon","RedVegiemon","Rosemon","Saberdramon","SaberLeomon","SandYanmamon","Scorpiomon","Seadramon","Seraphimon","Shellmon","ShimaUnimon","ShogunGekomon","SkullGreymon","SkullMeramon","S-Mammothmon","SnowAgumon","SnowGoburimon","Soulmon","Starmon","Sukamon","Syakomon","Tankmon","Tapirmon","Tekkamon","Tentomon","Tinmon","Togemon","Tortomon","ToyAgumon","Triceramon","Tsukaimon","Tuskmon","Tyrannomon","Unimon","Vademon","Veedramon","Veemon","Vegiemon","Vermilimon","V-Myotismon","WarGreymon","WaruMonzaemon","WaruSeadramon","WereGarurumon","Whamon","Wizardmon","Woodmon","Yanmamon","Zudomon","BlackGatomon","LadyDevimon","Beelzemon","BeelStarmon","Gundramon","Renamon","Kyubimon","Taomon","Sakuyamon","Sakuyamon MM","Omnimon Zwart"]);
 const pic = (n, size="s") => IMGS.has(n)
   ? `<img class="dimg ${size}" src="Image/Digimons/${encodeURIComponent(n)}.png" alt="${esc(n)}" loading="lazy" onerror="this.style.visibility='hidden'">`
   : `<span class="dimg ${size} none" title="${esc(n)}">?</span>`;
@@ -856,7 +930,7 @@ function selectDigi(n){
       ${pic(d.n,"l")}
       <div class="info">
         <div><div class="big">${esc(d.n)}</div><div class="muted">#${esc(d.id)}</div></div>
-        <div class="chips">${stageTag(d.st)}<span>${esc(d.ty)}</span><span>${T("specialty")}: ${esc(d.sp)}</span>${d.mod?`<span style="color:var(--accent2)">${esc(d.mod)}</span>`:""}</div>
+        <div class="chips">${stageTag(d.st)}<span>${esc(d.ty)}</span><span>${T("specialty")}: ${esc(d.sp)}</span>${d.mod?`<span style="color:var(--accent2)">${esc(d.mod)}</span>`:""}</div>${d.note?`<div class="muted" style="font-size:12.5px">${esc(d.note[LANG]||d.note.en||d.note.pt)}</div>`:""}
       </div>
     </div>
   </div>
@@ -869,13 +943,13 @@ function selectDigi(n){
       ${ins.length? ins.map(e=>`<div class="evo">${picSt(e.from)} <span class="dp">${dpTxt(e)}</span>${modTag(e.mod)}</div>`).join("") : `<div class="muted">${T("noPre")}</div>`}
     </div>
   </div>
-  <div class="card"><h2>${T("howDna", how.length)}</h2>
+  <div class="card"><h2>${T("howDna", how.length)}</h2>${swapNote(n)}
     ${how.length ? `<input id="ddHowF" placeholder="${esc(T("filterParent"))}" style="margin-bottom:8px"><div class="scroll" style="max-height:320px"><table><thead><tr><th>${T("parent1")}</th><th>${T("parent2")}</th></tr></thead><tbody id="ddHow"></tbody></table></div>` : `<div class="muted">${T("notDna")}${d.st==="Mega"?" "+T("ruleResult"):""}</div>`}
   </div>
   <div class="card"><h2>${T("asParent", esc(d.n))}</h2>
     ${makes.length ? `<div>${T("partnersRes", makes.length, resCount)}</div>
     <div class="muted" style="font-size:12px;margin-top:4px">${T("seeFull")} <a class="dl" id="ddToW">${T("seeFullLink")}</a>.</div>`
-    : `<div class="muted">${T("ruleParent")}</div>`}
+    : `<div class="muted">${d.dnaUnknown ? T("dnaUnknown") : T("ruleParent")}</div>`}
   </div>`;
   const renderEvos = () => {
     const v = $("#ddDp").value; curDp = v; const dp = v===""?null:+v;
@@ -929,7 +1003,7 @@ function renderC(){
   if(!a||!b){ $("#cOut").innerHTML=`<div class="msg">${T("pickBothParents")}</div>`; return; }
   const r = FUS.get(pairKey(IDX.get(a),IDX.get(b)));
   $("#cOut").innerHTML = r==null ? `<div class="msg">${T("noCombo")}</div>`
-    : `<div class="eq">${linkSt(a)}<span class="op">+</span>${linkSt(b)}<span class="op">=</span><span class="big">${link(N[r])}</span> ${stageTag(D.get(N[r])?.st)}</div>`;
+    : `<div class="eq">${linkSt(a)}<span class="op">+</span>${linkSt(b)}<span class="op">=</span><span class="big">${link(N[r])}</span> ${stageTag(D.get(N[r])?.st)}</div>` + (DNA_SWAP[N[r]] ? `<div class="msg" style="margin-top:8px;font-size:12.5px">${T("swapTo", link(DNA_SWAP[N[r]][1]), DNA_SWAP[N[r]][0])}</div>` : "");
 }
 ["#cA","#cB"].forEach(s=>$(s).addEventListener("input",renderC));
 $("#cSwap").onclick=()=>{ const t=$("#cA").value; $("#cA").value=$("#cB").value; $("#cB").value=t; renderC(); };
@@ -951,7 +1025,7 @@ fillSel($("#wStage"), STAGES);
 function renderW(){
   const h=resolve($("#wHave").value), f=$("#wFilt").value.trim().toLowerCase(), st=$("#wStage").value;
   if(!h){ $("#wOut").innerHTML=`<div class="msg">${T("pickHave")}</div>`; return; }
-  if(!(byParent.get(IDX.get(h))||[]).length){ $("#wOut").innerHTML=`<div class="msg">${T("ruleParent")}</div>`; return; }
+  if(!(byParent.get(IDX.get(h))||[]).length){ $("#wOut").innerHTML=`<div class="msg">${D.get(h)?.dnaUnknown ? T("dnaUnknown") : T("ruleParent")}</div>`; return; }
   const groups = new Map();
   (byParent.get(IDX.get(h))||[]).forEach(([p,r])=>{
     const rn=N[r]; if(f&&!rn.toLowerCase().includes(f)) return; if(st&&D.get(rn)?.st!==st) return;
@@ -972,6 +1046,9 @@ DATA.fus.forEach(([r,a,b])=>{
   if(a!==b) (partnersOf.get(K(b,r))||partnersOf.set(K(b,r),[]).get(K(b,r))).push(a);
 });
 for (const l of partnersOf.values()) l.sort((x,y)=>N[x].localeCompare(N[y]));
+const DPGATE = new Map();   // atual*1000+resultado -> DP mínimo do filho (resultados da 1.5.8)
+for (const [src,[min,dst]] of Object.entries(DNA_SWAP)){ const si=IDX.get(src), di=IDX.get(dst); if (si==null||di==null) continue;
+  for (const [k,l] of [...partnersOf]) if (k%1000===si){ const k2=K(Math.floor(k/1000),di); if (!partnersOf.has(k2)){ partnersOf.set(k2,[...l]); DPGATE.set(k2,min); } } }
 const evoEdge = new Map();
 for (const [from,l] of evoFrom) for (const e of l) evoEdge.set(K(IDX.get(from),IDX.get(e.to)), e);
 const NEXT = N.map(()=>new Set()), PREV = N.map(()=>new Set());
@@ -1017,7 +1094,7 @@ function routeLine(r){
   for(let i=0;i<p.length-1;i++){
     const e=evoEdge.get(K(p[i],p[i+1]));
     if(e) h+=`<span class="cx ev">${T("evolves")} ${esc(dpTxt(e))}</span>`;
-    else { const ps=partnersOf.get(K(p[i],p[i+1])); h+=`<span class="cx dna">DNA + ${esc(N[ps[0]])}${ps.length>1?` <i>(+${ps.length-1})</i>`:""}</span>`; }
+    else { const ps=partnersOf.get(K(p[i],p[i+1])); h+=`<span class="cx dna">DNA + ${esc(N[ps[0]])}${ps.length>1?` <i>(+${ps.length-1})</i>`:""}${DPGATE.has(K(p[i],p[i+1]))?` · ${esc(T("gateDp",DPGATE.get(K(p[i],p[i+1]))))}`:""}</span>`; }
     h+=nm(p[i+1]);
   }
   return h;
@@ -1186,8 +1263,9 @@ function renderColOut(){
     const better = (n,o) => (n.lv??-1) - (o.lv??-1) || (n.q??-1) - (o.q??-1) || n.dp - o.dp;
     const prev = seenP.get(k);
     if (prev){ if (better(cand,prev)>0) Object.assign(prev,cand); continue; }   // mesma dupla de espécies: fica a melhor combinação
-    const o = {a:p,b:q,r:N[r],...cand}; seenP.set(k,o); pairs.push(o); addR(N[r],"dna",[p,q]);
+    const o = {a:p,b:q,r0:r,r:N[r],...cand}; seenP.set(k,o); pairs.push(o);
   }
+  for (const o of pairs){ o.r = N[dnaChild(o.r0,o.dp)]; addR(o.r,"dna",[o.a,o.b]); }
   const shownPairs = pairs.filter(x=>show(x.r)).sort((x,y)=>sortByStage(x.r,y.r) || x.a.localeCompare(y.a) || x.b.localeCompare(y.b));
   $("#colDna").innerHTML = !pairs.length ? `<div class="muted">${T("dnaNone")}</div>`
     : !shownPairs.length ? `<div class="muted">${T("nothingFilt")}</div>`
@@ -1249,7 +1327,16 @@ $("#colBulkB").onclick = () => {
   if (!bad.length) $("#colBulkTxt").value = "";
   renderCol();
 };
-$("#colClear").onclick = () => { if (COL.length && confirm(T("colClearQ"))){ colUndo = null; COL = []; colMsg = ""; saveCol(); renderCol(); } };
+// confirmação em dois cliques (confirm() é bloqueado quando a página roda publicada)
+let colClearArm = null;
+$("#colClear").onclick = () => {
+  if (!COL.length) return;
+  const b = $("#colClear");
+  if (!colClearArm){ b.textContent = T("colClearQ"); b.style.color = "var(--bad)"; b.style.borderColor = "var(--bad)";
+    colClearArm = setTimeout(()=>{ colClearArm = null; b.textContent = T("colClear"); b.style.color = b.style.borderColor = ""; }, 4000); return; }
+  clearTimeout(colClearArm); colClearArm = null; b.textContent = T("colClear"); b.style.color = b.style.borderColor = "";
+  colUndo = null; COL = []; colMsg = ""; saveCol(); renderCol();
+};
 $("#colList").addEventListener("input", e=>{
   const row = e.target.closest("[data-id]"); if (!row || e.target.tagName!=="INPUT") return;
   const x = COL.find(c=>c.id===row.dataset.id); if (!x) return;
@@ -1318,7 +1405,7 @@ function chainPlan(target, minLv, cap){
         const r = FUS.get(pairKey(n.i,p.i)); if (r==null) continue;
         if (p.owns.length && p.owns.some(o=>n.owns.includes(o))) continue;   // não usar o mesmo Digimon duas vezes
         const c2 = chCombine(n,p);
-        push({i:r, ...c2, kind:"dna", from:[n,p], cost:n.cost+p.cost+1, owns:n.owns.concat(p.owns)});
+        push({i:dnaChild(r,c2.dp), ...c2, kind:"dna", from:[n,p], cost:n.cost+p.cost+1, owns:n.owns.concat(p.owns)});
       }
     }
   }
@@ -1667,7 +1754,7 @@ Object.assign(I18N.pt, {
   spLearnsHere:s=>`aprende ${s}`, spDpAfter:d=>`DP ${d}`,
   spEvoStep:(a,b,r)=>`${a} <span class="op">evolui para</span> ${b} <span class="dp">${r}</span>`,
   spDnaStep:(a,b,d)=>`${a} <span class="op">+ DNA com um dos parceiros abaixo =</span> ${b} <span class="dp">DP ${d}</span>`,
-  spModNote:`Dados atualizados com as notas do mod DW2O até a versão 1.4.1 (linha do Gazimon da 1.3.0).`,
+  spModNote:`Dados atualizados com as notas do mod DW2O até a versão 1.6.1 (linhas do Gazimon e do Renamon, Gundramon, Omnimon Zwart e mudanças de DNA).`,
 });
 Object.assign(I18N.en, {
   tabSkPlan:"Skill Planner", spTitle:"Skill Planner",
@@ -1682,7 +1769,7 @@ Object.assign(I18N.en, {
   spLearnsHere:s=>`learns ${s}`, spDpAfter:d=>`DP ${d}`,
   spEvoStep:(a,b,r)=>`${a} <span class="op">evolves into</span> ${b} <span class="dp">${r}</span>`,
   spDnaStep:(a,b,d)=>`${a} <span class="op">+ DNA with one of the partners below =</span> ${b} <span class="dp">DP ${d}</span>`,
-  spModNote:`Data updated with the DW2O mod patch notes up to version 1.4.1 (Gazimon line from 1.3.0).`,
+  spModNote:`Data updated with the DW2O mod patch notes up to version 1.6.1 (Gazimon and Renamon lines, Gundramon, Omnimon Zwart and DNA changes).`,
 });
 Object.assign(I18N.es, {
   tabSkPlan:"Planificador Habilidad", spTitle:"Planificador de habilidad",
@@ -1697,7 +1784,7 @@ Object.assign(I18N.es, {
   spLearnsHere:s=>`aprende ${s}`, spDpAfter:d=>`DP ${d}`,
   spEvoStep:(a,b,r)=>`${a} <span class="op">evoluciona a</span> ${b} <span class="dp">${r}</span>`,
   spDnaStep:(a,b,d)=>`${a} <span class="op">+ DNA con uno de los compañeros de abajo =</span> ${b} <span class="dp">DP ${d}</span>`,
-  spModNote:`Datos actualizados con las notas del mod DW2O hasta la versión 1.4.1 (línea de Gazimon de la 1.3.0).`,
+  spModNote:`Datos actualizados con las notas del mod DW2O hasta la versión 1.6.1 (líneas de Gazimon y Renamon, Gundramon, Omnimon Zwart y cambios de DNA).`,
 });
 
 const SP_DPM = 64, SP_DPCAP = 60, SP_MAXD = 12, SP_CAP = 150000;
@@ -1707,7 +1794,7 @@ function spNext(s, pdp){   // estados seguintes: [estado, tipo]
   const i = Math.floor(s/SP_DPM), dp = s%SP_DPM, out = [];
   for (const e of (evoFrom.get(N[i])||[])) if (dpOk(e,dp)) out.push([IDX.get(e.to)*SP_DPM+dp, "evo"]);
   if (FUSP.has(i)){ const nd = Math.min(SP_DPCAP, Math.max(dp,pdp)+1), seen = new Set();
-    for (const [, r] of (byParent.get(i)||[])) if (!seen.has(r)){ seen.add(r); out.push([r*SP_DPM+nd, "dna"]); } }
+    for (const [, r] of (byParent.get(i)||[])) if (!seen.has(r)){ seen.add(r); out.push([dnaChild(r,nd)*SP_DPM+nd, "dna"]); } }
   return out;
 }
 function skillPlan(hi, dp0, pdp, goals, extra){
@@ -1802,6 +1889,178 @@ $("#spOut").addEventListener("click", e=>{ const b=e.target.closest("[data-spg]"
   spPages[+b.dataset.spg] += +b.dataset.d; drawSp(resolve($("#spHave").value), resolveSkill($("#spSkill").value), cleanDp($("#spDp").value)); });
 ["#spHave","#spSkill","#spDp","#spPDp","#spExtra"].forEach(s=>$(s).addEventListener("input", renderSp));
 $("#spSort").addEventListener("input", ()=>{ spPages = spPages.map(()=>0); renderSp(); });
+
+Object.assign(I18N.pt, {
+  swapFrom:(s,m)=>`Também nasce de qualquer fusão DNA que daria ${s}, se o filho tiver <b>DP ${m}+</b> (mod 1.5.8).`,
+  swapTo:(s,m)=>`Se o filho desta fusão nascer com <b>DP ${m}+</b>, ele vira ${s} (mod 1.5.8).`,
+  gateDp:m=>`filho DP ${m}+`,
+  dnaUnknown:"Pode ser usado como pai em fusão DNA, mas os resultados das fusões dele ainda não são conhecidos e não aparecem no guia.",
+});
+Object.assign(I18N.en, {
+  swapFrom:(s,m)=>`Also born from any DNA fusion that would give ${s}, if the child has <b>DP ${m}+</b> (mod 1.5.8).`,
+  swapTo:(s,m)=>`If the child of this fusion is born with <b>DP ${m}+</b>, it becomes ${s} (mod 1.5.8).`,
+  gateDp:m=>`child DP ${m}+`,
+  dnaUnknown:"Can be used as a DNA fusion parent, but the results of its fusions are not known yet and are not shown in the guide.",
+});
+Object.assign(I18N.es, {
+  swapFrom:(s,m)=>`También nace de cualquier fusión DNA que daría ${s}, si el hijo tiene <b>DP ${m}+</b> (mod 1.5.8).`,
+  swapTo:(s,m)=>`Si el hijo de esta fusión nace con <b>DP ${m}+</b>, se convierte en ${s} (mod 1.5.8).`,
+  gateDp:m=>`hijo DP ${m}+`,
+  dnaUnknown:"Puede usarse como padre en fusión DNA, pero los resultados de sus fusiones aún no se conocen y no aparecen en la guía.",
+});
+const swapNote = n => { const out = [];
+  if (DNA_SWAP[n]) out.push(T("swapTo", link(DNA_SWAP[n][1]), DNA_SWAP[n][0]));
+  for (const [src,[m,dst]] of Object.entries(DNA_SWAP)) if (dst===n) out.push(T("swapFrom", link(src), m));
+  return out.map(x=>`<div class="msg" style="margin-bottom:8px;font-size:12.5px">${x}</div>`).join(""); };
+// ---------- Bahasa Indonesia ----------
+I18N.id = {
+  title:"Panduan Digimon World 2", appGuide:"Panduan <span>Digimon World 2</span>", locale:"id-ID",
+  tabDigi:"Digimon", tabEvo:"Evolusi (DP)", tabDna:"Fusi DNA", tabPlan:"Perencana DNA", tabSkill:"Skill",
+  phSearchDigi:"Cari Digimon atau skill…", allStages:"Semua tahap", allTypes:"Semua tipe", allSpecs:"Semua spesialisasi",
+  nDigi:n=>`${n} Digimon`,
+  evoQ:"Digimon apa yang muncul dari evolusi dengan DP ini?", curDigi:"Digimon sekarang", curDp:"DP sekarang", exAgumon:"mis. Agumon",
+  exGreymon:"mis. Greymon", exTogemon:"mis. Togemon", exVeemon:"mis. Veemon",
+  treeTitle:"Pohon evolusi", startFrom:"Mulai dari", filterDp:"Saring menurut DP (opsional)", all:"semua",
+  treeHint:"Jika DP diisi, hanya jalur yang mungkin dengan DP itu di setiap evolusi yang ditampilkan.",
+  calcTitle:"Kalkulator: Digimon A + Digimon B = ?", parent1:"Induk 1", parent2:"Induk 2", swap:"Tukar",
+  howTitle:"Cara mendapatkan Digimon lewat DNA", wanted:"Digimon yang diinginkan", oneParent:"Salah satu induk (opsional)", any:"apa saja",
+  whatTitle:"Apa yang bisa saya dapatkan dengan Digimon ini?", iHave:"Digimon yang saya punya", iWant:"Digimon yang saya inginkan",
+  filterRes:"Saring hasil", resName:"nama hasil", resStage:"Tahap hasil", allF:"Semua",
+  planTitle:"Perencana: jalur DNA dari Digimon yang saya punya ke yang saya inginkan",
+  shown:"Rute yang ditampilkan", ex0:"Hanya yang terpendek", ex1:"Terpendek dan +1 langkah", ex2:"Terpendek, +1 dan +2 langkah",
+  sortBy:"Urutkan menurut", sDna:"Fusi DNA paling sedikit", sEvo:"Evolusi paling sedikit", sDp:"DP yang dibutuhkan paling rendah", sParc:"Pilihan partner paling banyak",
+  onlyUsing:"Hanya rute yang memakai (Digimon atau partner)",
+  planHint:`Dalam data ini, fusi biasanya menghasilkan Digimon dengan tahap lebih rendah (mis. Champion + partner → Rookie), dan Rookie tidak bisa difusi.
+    Karena itu jalurnya bergantian antara <span class="cx dna">DNA</span> dan <span class="cx ev">evolusi</span> (menurut rentang DP). Setiap fusi atau evolusi dihitung 1 langkah.
+    Klik sebuah rute untuk melihat semua partner yang mungkin di setiap fusi.`,
+  skillTitle:"Katalog skill", phSearchSkill:"Cari skill, deskripsi atau Digimon…", allCats:"Semua subkategori",
+  allElems:"Semua elemen", allTargets:"Semua target",
+  cType:"Tipe", cCat:"Subkategori", cTarget:"Target", cPower:"Kekuatan", cElem:"Elemen", cStage:"Tahap", cEffect:"Efek", cWho:"Dipelajari oleh",
+  nSkill:n=>`${n} skill`,
+  footer:"Data: spreadsheet “Digimon World 2 — DNA Com Planejador” dan “Evoluções, DP, Skills e Categorias” (MetalKid Databases). Deskripsi skill dalam bahasa Inggris, seperti di sumbernya.",
+  ruleParent:"Dalam data ini, Digimon Rookie tidak pernah menjadi induk fusi DNA — hanya Champion, Ultimate dan Mega.",
+  ruleResult:"Dalam data ini, tidak ada fusi DNA yang menghasilkan Mega — Mega hanya didapat lewat evolusi.",
+  kSkill:"Skill", kType:"Tipe", kTarget:"Target", kMpPow:"MP / Kekuatan", kPow:"kekuatan", kElem:"Elemen", kEffect:"Efek",
+  specialty:"Spesialisasi", learned:"Skill yang dipelajari", evolutions:"Evolusi", myDp:"DP saya", evolvesFrom:"Berevolusi dari",
+  noPre:"Tidak ada pra-evolusi yang tercatat.", howDna:n=>`Cara mendapatkan lewat DNA (${n} kombinasi)`, filterParent:"Saring menurut induk…",
+  notDna:"Tidak bisa didapat lewat fusi DNA.", asParent:n=>`Fusi dengan ${n} sebagai induk`,
+  partnersRes:(a,b)=>`${a} partner yang mungkin → ${b} hasil berbeda.`,
+  seeFull:"Lihat daftar lengkap di tab", seeFullLink:"Fusi DNA → Apa yang bisa saya dapatkan", noMoreEvo:"Tidak berevolusi lagi (atau tidak ada data).",
+  pickDigi:"Pilih sebuah Digimon.", noEvoListed:n=>`${n} tidak punya evolusi yang tercatat.`,
+  withDp:(dp,n,list)=>`Dengan <span class="dp">DP ${dp}</span>, ${n} berevolusi menjadi: <strong>${list}</strong>`, or:" atau ",
+  noEvoDp:dp=>`Tidak ada evolusi dengan DP ${dp}.`, comesFrom:"Berasal dari:", noEvos:"Tidak ada evolusi", withThatDp:" dengan DP ini",
+  pickBothParents:"Pilih kedua induk.", noCombo:"Kombinasi ini tidak punya hasil di data.",
+  pickWanted:"Pilih Digimon yang diinginkan.", parentNotFound:p=>`Induk “${p}” tidak ditemukan.`, notDnaN:n=>`${n} tidak bisa didapat lewat fusi DNA.`,
+  combos:(n,r,p)=>`<strong>${n}</strong> kombinasi untuk mendapatkan ${r}${p?` memakai ${p}`:""}.`,
+  pickHave:"Pilih Digimon yang kamu punya.", canMake:(h,n)=>`${h} bisa menghasilkan <strong>${n}</strong> hasil.`,
+  result:"Hasil", fuseWith:"Fusi dengan (partner)",
+  evolves:"berevolusi", evolvesTo:"berevolusi menjadi", dnaWith:"+ DNA dengan", onePartner:"salah satu partner di bawah", partners:"Partner",
+  alsoDna:"Juga bisa lewat DNA dengan:", pickBoth:"Pilih kedua Digimon.", alreadyHave:"Kamu sudah punya Digimon ini.",
+  calc:"Menghitung rute…", notGen:w=>`${w} tidak dihasilkan oleh fusi DNA maupun evolusi dalam data ini.`,
+  noRoute:(h,w)=>`Tidak ada rute dari ${h} ke ${w}.`,
+  shortest:(m,h,w)=>`Rute terpendek: <strong>${m} langkah</strong> dari ${h} ke ${w}. `, nRoutes:(n,s)=>`${n} rute dengan ${s} langkah`,
+  capped:n=>`Ada lebih dari ${n} rute; pencarian berhenti di batas itu. Pakai “Hanya yang terpendek” atau saringan untuk melihat rute tertentu.`,
+  bestTitle:m=>`Rute terpendek — ${m} langkah`, sugTitle:(b,s)=>`Saran dengan +${b} langkah — ${s} langkah`, of:"dari",
+  noRouteF:f=>`Tidak ada rute${f?" dengan saringan ini":""}.`, prev:"‹ Sebelumnya", next:"Berikutnya ›", page:(a,b)=>`Halaman ${a} dari ${b}`,
+  colLv:"Lv maks", lvLow:(need,have)=>`tidak mungkin: butuh Lv ${need}, maksimal ${have}`, dnaLv:"Lv maks hasil", lvNext:st=>`bisa berevolusi sampai ${st}`, lvNoNext:n=>`tidak akan mencapai Lv ${n}`,
+  dnaLvHint:"Lv maks hasil = Lv induk yang lebih tinggi + Lv induk lainnya ÷ 5 (dibulatkan ke bawah), dengan asumsi kedua induk di Lv maks. Urutan induk dalam fusi tidak berpengaruh. Kualitas (0 sampai 100) diwarisi dari induk dengan Lv lebih tinggi; jika Lv sama, yang lebih tinggi dipakai. DP hasil = DP tertinggi dari induk + 1 (DP 5 + DP 3 → DP 6). Evolusi terjadi di Lv 11 (Champion), 21 (Ultimate) dan 31 (Mega).",
+  colBlockedLv:n=>` <strong>${n}</strong> evolusi tidak dihitung karena Lv maks tidak mencukupi.`,
+  evolveB:"Evolusi", evolved:(a,b)=>`${a} berevolusi menjadi ${b}, DP dan Lv maks tetap.`, undo:"Batalkan",
+  colQ:"Kualitas", colQs:"Kual.", dnaQ:"Kualitas yang diwarisi", qTie:"Lv sama: bisa dari induk mana saja",
+  dnaDp:"DP hasil", dpThen:"berevolusi menjadi:",
+  chTitle:"Rantai menuju Digimon yang saya inginkan", chMinLv:"Lv maks minimum (opsional)", chCapOn:"Termasuk tangkapan", chCapLv:"Lv maks tangkapan", chCapSt:"Tahap yang bisa ditangkap",
+  chHint:"Menyusun resep dari Digimon di Digimon Saya (dengan DP, Lv maks dan Kualitas) dan, jika dicentang, Digimon tangkapan dengan DP 0. Mengikuti rentang DP setiap evolusi, Lv saat evolusi terjadi (11, 21, 31) dan aturan DNA: DP = tertinggi + 1, Lv maks = tertinggi + terendah ÷ 5.",
+  chPick:"Pilih Digimon yang kamu inginkan.", chCalc:"Menyusun rantai…", chHaveIt:"Digimon itu sudah ada di daftarmu dengan syarat ini.",
+  chNone:"Tidak ada rantai yang ditemukan dengan daftar dan tangkapan saat ini (pencarian sampai 40 langkah). Coba tambah tahap yang bisa ditangkap, naikkan Lv maks tangkapan, atau tambahkan Digimon ke daftar.",
+  chEmpty:"Daftarmu kosong dan tangkapan dimatikan: tidak ada titik awal.",
+  chPlan:n=>`Pilihan ${n}`, chMeta:(st,c,o)=>`${st} langkah · ${c} tangkapan · ${o} dari daftarmu`,
+  chYours:"milikmu", chGet:"tangkap", chEvAt:lv=>`berevolusi di Lv ${lv}`, chDna:"Fusi DNA",
+  chSteps:"Langkah demi langkah", chSCap:n=>`Tangkap seekor ${n} (DP 0).`, chSOwn:n=>`Pakai ${n} milikmu.`,
+  chSEvo:(a,b,lv)=>`Naikkan ${a} ke Lv ${lv} agar berevolusi menjadi ${b}.`, chSDna:(a,b,r)=>`Fusi DNA ${a} dengan ${b} → ${r}.`,
+  chNote:"Tangkapan memakai DP 0 dan Lv maks yang diatur di atas, dan data tidak menyebut di mana setiap Digimon muncul: pastikan Digimon itu bisa ditangkap.",
+  tabCol:"Digimon Saya", colTitle:"Digimon yang saya punya", colName:"Digimon", colAdd:"Tambah",
+  colHint:"Tambahkan setiap Digimon dengan DP saat ini dan, jika tahu, Lv maks dan Kualitasnya. Panduan mencocokkan daftar dengan data lalu menampilkan evolusi yang terbuka oleh DP-mu dan semua fusi DNA yang mungkin di antara mereka.",
+  colBulk:"Tempel satu daftar sekaligus", colBulkHint:"Satu per baris (atau dipisah koma): nama, DP dan, opsional, Lv maks dan Kualitas, mis. Agumon 12 25 80. Tanpa DP akan ditambahkan dengan 0.", colBulkAdd:"Tambah daftar",
+  colClear:"Kosongkan daftar", colClearQ:"Hapus semua Digimon dari daftar?", colRemove:"Hapus",
+  colEmpty:"Daftar masih kosong. Tambahkan Digimon untuk melihat apa yang bisa kamu dapatkan.", colUnknown:l=>`Tidak ditemukan di data: ${l}.`,
+  colAdded:n=>`${n} ditambahkan.`, colNTeam:n=>`${n} Digimon di daftar`,
+  colSummary:(e,d,n,w)=>`Dengan daftar saat ini: <strong>${e}</strong> evolusi terbuka oleh DP, <strong>${d}</strong> fusi DNA yang mungkin, dan <strong>${n}</strong> Digimon yang belum kamu punya dalam jangkauan.${w?` <strong>${w}</strong> evolusi lainnya butuh DP lebih banyak.`:""}`,
+  onlyNew:"Hanya yang belum saya punya", newTitle:"Digimon yang bisa didapat sekarang",
+  newHint:"Saat kamu menambahkan hasil fusi, hasil itu mendapat DP, Lv maks dan Kualitas dari kombinasi terbaik di daftar.",
+  newEmpty:"Tidak ada yang baru dengan daftar dan DP saat ini. Lihat di bawah berapa DP yang dibutuhkan evolusi berikutnya.",
+  evoFromW:n=>`berevolusi dari ${n}`, addToList:"+ Daftar", evoTitleCol:"Evolusi setiap Digimon di daftar", dnaTitleCol:"Fusi DNA antar Digimon di daftar",
+  needDp:n=>`kurang ${n} DP`, overDp:m=>`DP di atas maksimum (${m})`, haveIt:"sudah punya", newIt:"baru",
+  dnaNone:"Tidak ada fusi yang mungkin antar Digimon di daftar. Ingat: Rookie tidak bisa difusi.", nothingFilt:"Tidak ada yang cocok dengan saringan ini.",
+  // Elemen
+  tabElem:"Elemen", elTitle:"Cara kerja elemen",
+  elHow:`<p>Di Digimon World 2, damage sebuah jurus berubah karena <b>tiga faktor</b> yang saling dikalikan:</p>
+    <ol>
+      <li><b>Elemen jurus × spesialisasi target.</b> Setiap jurus punya elemen (Api, Alam, Mesin, Kegelapan, Air atau Tidak ada) dan setiap Digimon punya spesialisasi. Jika elemen jurus mengalahkan spesialisasi target, jurus itu memberi <b class="good">+20%</b>; jika kalah, <b class="bad">−20%</b>. Yang dihitung adalah elemen <i>jurus</i>, bukan spesialisasi penyerang.</li>
+      <li><b>Lantai pertarungan.</b> Petak berwarna di domain punya elemen. Jika pertarungan dimulai di salah satunya, jurus dengan elemen yang sama dengan lantai mendapat <b class="good">×1,2 kekuatan</b>, dan Digimon yang spesialisasinya sama dengan lantai mendapat <b class="good">×1,2 pertahanan</b> (menerima damage lebih kecil). Berlaku untuk kedua pihak.</li>
+      <li><b>Tipe Digimon.</b> Virus mengalahkan Data, Data mengalahkan Vaccine, dan Vaccine mengalahkan Virus: <b class="good">+20%</b> jika unggul, <b class="bad">−20%</b> jika kalah.</li>
+    </ol>
+    <p>Keunggulan elemen <b>tidak simetris</b>: Api memukul Alam dengan keras, tetapi Alam melawan Api netral. Karena itu, uji kedua arah di simulator di bawah.</p>
+    <p>Jurus tanpa elemen (Tidak ada) dan target tanpa spesialisasi (None) tidak untung maupun rugi dari elemen, tetapi tipe dan lantai tetap dihitung.</p>`,
+  elImg1:"Gambar 1: siklus elemen", elImg2:"Gambar 2: tabel lengkap dengan lantai dan tipe",
+  el_None:"Tidak ada", el_Fire:"Api", el_Nature:"Alam", el_Water:"Air", el_Machine:"Mesin", el_Darkness:"Kegelapan",
+  elWStrong:"panah penuh: jurus memberi +20% ke target", elWWeak:"panah putus-putus: jurus memberi −20% ke target", elWNone:"Tidak ada (None): selalu netral",
+  elG_title:"Elemen jurus × spesialisasi target", elG_move:"jurus ↓", elG_target:"target →",
+  elG_read:["Baca: baris = elemen jurus; kolom = spesialisasi Digimon yang terkena.","“—” = netral. Bonus dikalikan dengan lantai dan tipe."],
+  elG_floorT:"Lantai (petak domain)", elG_floor:["Jurus dengan elemen lantai: kekuatan ×1,2","Target dengan spesialisasi lantai:","  pertahanan ×1,2 (damage lebih kecil)","Berlaku untukmu dan untuk musuh"],
+  elG_typeT:"Tipe Digimon (+20% / −20%)",
+  elG_formula:"Damage = ⌊ ⌊Tipe × Elemen × Kekuatan × Lantai(jurus)⌋ × Serangan ÷ ⌊Pertahanan × Lantai(target)⌋ ⌋",
+  elSimTitle:"Uji serangan", elSimHint:"Pilih Digimon-nya (tipe, spesialisasi dan jurus terisi otomatis) atau atur semuanya secara manual. Serangan dan Pertahanan opsional: hanya dipakai untuk memperkirakan damage.",
+  elAtk:"Penyerang", elDef:"Target", elField:"Medan pertarungan",
+  elDigi:"Digimon", elSkill:"Jurus", elMoveEl:"Elemen jurus", elPow:"Kekuatan jurus", elType:"Tipe", elSpec:"Spesialisasi",
+  elAtkStat:"Serangan", elDefStat:"Pertahanan", elTile:"Lantai pertarungan", elNoTile:"Lantai biasa (tanpa elemen)", elManual:"— manual —", elSwap:"⇄ Tukar penyerang dan target",
+  elVGood:"Unggul", elVNeu:"Netral", elVBad:"Kalah unggul",
+  elFactor:"Faktor", elMul:"Pengali", elWhy:"Alasan",
+  elFType:"Tipe", elFEl:"Elemen", elFTileA:"Lantai pada jurus", elFTileD:"Lantai pada pertahanan target", elTotal:"Efek total pada damage",
+  elBeats:(a,b)=>`${a} mengalahkan ${b}`, elLoses:(a,b)=>`${a} kalah dari ${b}`, elNeutral:(a,b)=>`${a} melawan ${b}: netral`,
+  elNoneMove:"jurus tanpa elemen: netral", elNoneDef:"target tanpa spesialisasi: netral",
+  elTileAtk:t=>`jurus ${t} di lantai ${t}`, elTileNoAtk:"jurus bukan elemen lantai", elNoTileR:"lantai biasa",
+  elTileDefY:t=>`target ${t} di lantai ${t}: pertahanan ×1,2`, elTileDefN:"spesialisasi target bukan elemen lantai",
+  elDmg:(d,b)=>`Perkiraan damage: <b>${d}</b> (tanpa bonus apa pun: ${b}).`,
+  elRev:(s,v,p)=>`Dan jurus balasannya (${s}): <b>${v}</b> (${p}).`, elRevNone:"Pilih jurus target untuk melihat serangan balasan.",
+  elSrcTitle:"Sumber dan tingkat keyakinan",
+  elSrcText:`<p>Aturan disusun dari sumber komunitas (tidak ada dokumentasi resmi):</p>
+    <ul>
+      <li>Rumus damage dan aturan lantai: panduan MetalKid di GameFAQs, dimuat ulang di halaman Wikipedia lama.</li>
+      <li>Siklus +20% (Api → Alam → Mesin → Kegelapan → Air → Api): sama di TV Tropes dan di uji damage komunitas di GameFAQs, yang juga mengukur siklus −20% dan menemukan Api melawan Air netral.</li>
+      <li>Segitiga Virus → Data → Vaccine: panduan MetalKid dan Wikipedia.</li>
+    </ul>
+    <p class="muted">Pembulatan bisa mengubah damage sebesar 1 poin. Sumber juga menyebut nilai lantai 0,8 tanpa menjelaskan kapan berlaku; di sini lantai hanya memberi bonus. Critical hit dan counter tidak dihitung.</p>`,
+  // Perencana Skill
+  tabSkPlan:"Perencana Skill", spTitle:"Perencana Skill",
+  spHint:"Masukkan Digimon yang kamu punya, DP-nya, dan skill yang kamu inginkan. Panduan mencari fusi DNA dan evolusi sampai ke Digimon yang mempelajari skill itu, dengan memperhitungkan DP di setiap langkah.",
+  spHave:"Digimon yang saya punya", spDp:"DP sekarang", spSkill:"Skill yang saya inginkan", spPDp:"DP partner", spPDpHint:"DP umum dari Digimon yang kamu pakai sebagai partner fusi",
+  spRules:`Aturan yang dipakai: evolusi hanya terjadi jika DP ada dalam rentang; pada fusi, anak lahir dengan <b>DP = DP tertinggi antara kamu dan partner + 1</b>; Rookie tidak bisa difusi. Lv minimum untuk berevolusi (11 / 21 / 31) tidak dicek di sini. Setelah punya Digimon dengan skill itu, skill bisa diwariskan ke Digimon lain lewat DNA, seperti skill lainnya.`,
+  spLearners:(s,l)=>`Yang mempelajari <b>${s}</b>: ${l}`, spNoLearner:s=>`Tidak ada Digimon di data yang mempelajari “${s}”.`, spPickSkill:"Pilih skill dari daftar.",
+  spAlready:(n,s)=>`${n} sudah mempelajari ${s}.`, spNoRoute:(h,dp)=>`Tidak ditemukan rute dari ${h} dengan DP ${dp} (sampai 12 langkah).`,
+  spNoRouteRookie:"Tips: Rookie tidak bisa difusi. Jika Digimon-mu Rookie, ia harus berevolusi dulu, dan DP-nya menentukan evolusinya.",
+  spNoRouteDp:"Jika evolusi yang mempelajari skill itu butuh DP tinggi, naikkan “DP partner”: fusi dengan partner ber-DP lebih tinggi membuat anak lahir dengan DP itu + 1.",
+  spShortest:(m,h,s)=>`Rute terpendek: <strong>${m} langkah</strong> dari ${h} ke Digimon yang mempelajari ${s}. `,
+  spLearnsHere:s=>`mempelajari ${s}`, spDpAfter:d=>`DP ${d}`,
+  spEvoStep:(a,b,r)=>`${a} <span class="op">berevolusi menjadi</span> ${b} <span class="dp">${r}</span>`,
+  spDnaStep:(a,b,d)=>`${a} <span class="op">+ DNA dengan salah satu partner di bawah =</span> ${b} <span class="dp">DP ${d}</span>`,
+  spModNote:`Data diperbarui dengan catatan patch mod DW2O sampai versi 1.6.1 (lini Gazimon dan Renamon, Gundramon, Omnimon Zwart dan perubahan DNA).`,
+  swapFrom:(s,m)=>`Juga lahir dari fusi DNA mana pun yang seharusnya menghasilkan ${s}, jika anaknya punya <b>DP ${m}+</b> (mod 1.5.8).`,
+  swapTo:(s,m)=>`Jika anak dari fusi ini lahir dengan <b>DP ${m}+</b>, ia menjadi ${s} (mod 1.5.8).`,
+  gateDp:m=>`anak DP ${m}+`,
+  dnaUnknown:"Bisa dipakai sebagai induk fusi DNA, tetapi hasil fusinya belum diketahui dan tidak ditampilkan di panduan.",
+};
+const CAT_ID = {
+  "Dano":"Damage", "Dano + debuff":"Damage + debuff", "Dano + status negativo":"Damage + status negatif",
+  "Contra-ataque / dano":"Counter / damage", "Dano / condição especial":"Damage / kondisi khusus", "Cura de status":"Pulihkan status",
+  "Buff":"Buff", "Buff / mudança de elemento":"Buff / ganti elemen", "Interrupção / debuff":"Interupsi / debuff", "Cura de HP":"Pulihkan HP",
+  "Buff / aplica status":"Buff / beri status", "Defesa / proteção / evasão":"Pertahanan / perlindungan / menghindar",
+  "Contra-ataque + status":"Counter + status", "Debuff":"Debuff", "Remoção / reset de buffs e debuffs":"Hapus / reset buff dan debuff",
+  "Interrupção / controle":"Interupsi / kontrol", "Dano + bloqueio de habilidade":"Damage + blokir skill", "Dano / redução de MP":"Damage / kurangi MP",
+  "Contra-ataque / evasão":"Counter / menghindar", "Interrupção / recuperação de MP":"Interupsi / pulihkan MP", "Controle / interrupção":"Kontrol / interupsi",
+  "Reviver / cura de HP":"Hidupkan kembali / pulihkan HP", "Dano / cura situacional do alvo":"Damage / pemulihan target situasional",
+  "Recuperação de MP":"Pulihkan MP", "Dano / drenagem de HP":"Damage / serap HP",
+};
+for (const [k,v] of Object.entries(CAT_ID)) if (CAT_I18N[k]) CAT_I18N[k][2] = v;
 
 // ---------- troca de idioma ----------
 function applyLang(){
