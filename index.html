@@ -146,6 +146,64 @@ ol.gsteps{margin:6px 0 0;padding-left:22px;line-height:1.8}
 .dhead .info{flex:1;min-width:180px;display:flex;flex-direction:column;gap:8px}
 .evo .dimg.s{margin-right:-2px}
 td .dimg.s{margin-right:6px}
+/* seletor Lista / Cascata e cartões da cascata */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:var(--panel2);border:0;color:var(--muted);padding:7px 12px;cursor:pointer;font:inherit}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:#04121c;font-weight:600}
+.tag.tyV{color:#5ad38a}.tag.tyD{color:#4cc2ff}.tag.tyX{color:#ff6b6b}
+.cz .gcard{min-width:132px;max-width:190px;padding:7px 10px}
+.cz .gcard .gn{flex-wrap:nowrap}.cz .gcard .gn a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz .gcard .gs{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.cz .gcard.goal .ok{color:var(--good);font-size:11px;font-weight:600;margin-top:4px}
+.cz .glbl{white-space:normal;max-width:190px;text-align:center;margin-bottom:4px}
+.cz .gkids{gap:14px}
+.czwrap{border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:8px}
+/* arrastar para navegar dentro da cascata */
+.czwrap .gwrap{cursor:grab;max-height:72vh;overflow:auto;user-select:none;-webkit-user-select:none}
+.czwrap .gwrap.dragging{cursor:grabbing}
+.czwrap .gwrap.dragging a.dl{cursor:grabbing}
+.czwrap img{pointer-events:none;-webkit-user-drag:none}
+/* Digimon Planner */
+.dlgrid{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.dlgrid{grid-template-columns:1fr}}
+.dlbar{display:flex;gap:10px;flex-wrap:wrap}
+.dlchips{margin-top:6px}
+.dlchip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;font-size:13px}
+.dlchip .x{width:22px;height:22px}
+.dlmodes{display:grid;gap:8px}
+.dlmode{display:grid;grid-template-columns:auto 40px 1fr;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--panel2)}
+.dlmode svg{width:40px;height:24px;color:var(--accent)}
+.dlmode small{display:block;color:var(--muted);font-size:12px;margin-top:2px;font-weight:400}
+.dlmode:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.dlgridtl{display:grid;grid-auto-columns:200px;column-gap:28px;row-gap:26px;padding:10px 14px;align-items:stretch}
+.dlcell{position:relative;display:flex;flex-direction:column}
+.dlcell .glbl{white-space:normal;text-align:center;min-height:16px;margin-bottom:4px;padding:0 2px}
+.dlcell .glbl::before,.dlcell .glbl::after{display:none}
+.dlcell.right::before{content:"";position:absolute;left:-28px;top:46px;width:28px;border-top:2px solid var(--line)}
+.dlcell.right::after{content:"";position:absolute;left:-9px;top:42px;border:5px solid transparent;border-left-color:var(--line)}
+.dlcell.down::before{content:"";position:absolute;left:50%;top:-26px;height:26px;border-left:2px dashed var(--accent2)}
+.dlstem{flex:1;align-self:center;border-left:2px dashed var(--accent2);min-height:4px}
+.dlcard{min-width:0}
+.dlsub{font-size:11.5px;color:var(--muted);margin-top:3px}
+.dlb{font-size:11px;margin-top:3px;font-weight:600}
+.dlb.ok{color:var(--good)} .dlb.q{color:var(--accent2)} .dlb.lost{color:var(--bad)}
+.dlrep{border-style:dashed}
+.dlform h3{margin-top:16px}
+.dlq svg{color:var(--accent2)} .dlqok{color:var(--accent2)}
+/* linha do tempo: linhas lado a lado, "+ parceiro" no DNA e seta de volta para a linha de baixo */
+.dltl2{position:relative;display:inline-block;min-width:100%;padding:12px 16px 14px 28px}
+.dlrow{display:flex;align-items:center;gap:6px;width:max-content;margin-bottom:56px}
+.dlrow:last-of-type{margin-bottom:0}
+.dlnode{width:190px;flex:none}
+.dlarrow,.dlplus{display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;flex:none;text-align:center}
+.dlarrow b{font-size:26px;line-height:1;color:var(--muted);font-weight:400}
+.dlplus b{font-size:30px;line-height:1;color:var(--accent2)}
+.dllbl{font-size:10.5px;line-height:1.25;margin-bottom:4px}
+.dllbl.ev{color:var(--good)} .dllbl.dna{color:var(--accent2);font-weight:700}
+.dlpart .gcard{border-style:dashed;border-color:var(--accent2)}
+svg.dllinks{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.dllink{fill:none;stroke:var(--accent2);stroke-width:2;stroke-dasharray:6 4}
 /* aba Elementos */
 .elwrap{display:grid;grid-template-columns:1fr minmax(300px,460px);gap:16px;align-items:start}
 @media (max-width:900px){.elwrap{grid-template-columns:1fr}}
@@ -159,6 +217,7 @@ fieldset.elbox legend{color:var(--accent);font-weight:600;padding:0 6px}
 .v-good{background:rgba(90,211,138,.15);color:var(--good)} .v-bad{background:rgba(255,107,107,.15);color:var(--bad)} .v-neu{background:var(--panel2);color:var(--muted)}
 .elsrc ul{padding-left:20px;margin:6px 0}.elsrc p{margin:6px 0}
 
+.pstg{margin-top:4px;line-height:1.6}.pstg .tag{margin-right:2px}
 </style>
 </head>
 <body>
@@ -176,6 +235,7 @@ fieldset.elbox legend{color:var(--accent);font-weight:600;padding:0 6px}
     <button data-t="dna" data-i18n="tabDna">Fusão DNA</button>
     <button data-t="plan" data-i18n="tabPlan">Planejador DNA</button>
     <button data-t="skplan" data-i18n="tabSkPlan">Planejador Skill</button>
+    <button data-t="dlp" data-i18n="tabDl">Digimon Planner</button>
     <button data-t="skill" data-i18n="tabSkill">Skills</button>
     <button data-t="elem" data-i18n="tabElem">Elementos</button>
   </nav>
@@ -330,16 +390,19 @@ fieldset.elbox legend{color:var(--accent);font-weight:600;padding:0 6px}
     <h2 data-i18n="planTitle"></h2>
     <div class="row">
       <label class="f"><span data-i18n="iHave"></span><input id="pHave" list="dlNames" data-i18n-ph="exTogemon"></label>
+      <label class="f"><span data-i18n="spDp"></span><input id="pDp" type="number" min="0" max="60" value="0" style="width:80px"></label>
       <span class="big muted" style="padding-bottom:4px">→</span>
       <label class="f"><span data-i18n="iWant"></span><input id="pWant" list="dlNames" data-i18n-ph="exVeemon"></label>
       <button class="b sec" id="pSwap" data-i18n-title="swap">⇄</button>
     </div>
     <div class="row" style="margin-top:10px">
+      <label class="f" data-i18n-title="spPDpHint"><span data-i18n="spPDp"></span><input id="pPDp" type="number" min="0" max="60" value="0" style="width:90px"></label>
       <label class="f"><span data-i18n="shown"></span><select id="pExtra">
         <option value="0" data-i18n="ex0"></option>
         <option value="1" data-i18n="ex1"></option>
         <option value="2" selected data-i18n="ex2"></option>
       </select></label>
+      <div class="f"><span data-i18n="viewLbl"></span><div class="seg" data-viewsel><button data-v="list" data-i18n="viewList"></button><button data-v="tree" data-i18n="viewTree"></button></div></div>
       <label class="f"><span data-i18n="sortBy"></span><select id="pSort">
         <option value="dna" data-i18n="sDna"></option>
         <option value="evo" data-i18n="sEvo"></option>
@@ -347,7 +410,9 @@ fieldset.elbox legend{color:var(--accent);font-weight:600;padding:0 6px}
         <option value="parc" data-i18n="sParc"></option>
       </select></label>
       <label class="f" style="flex:1;min-width:180px"><span data-i18n="onlyUsing"></span><input id="pFilt" data-i18n-ph="exGreymon"></label>
+      <label class="chk" style="padding-bottom:8px"><input type="checkbox" id="pQ" class="pqsync"> <span data-i18n="dlQ"></span></label>
     </div>
+    <div class="muted" style="margin-top:8px;font-size:12px" data-i18n="pQD"></div>
     <div class="muted" style="margin-top:8px;font-size:12px" data-i18n-html="planHint"></div>
     <div id="pOut" style="margin-top:14px"></div>
   </div>
@@ -371,16 +436,81 @@ fieldset.elbox legend{color:var(--accent);font-weight:600;padding:0 6px}
         <option value="1" data-i18n="ex1"></option>
         <option value="2" selected data-i18n="ex2"></option>
       </select></label>
+      <div class="f"><span data-i18n="viewLbl"></span><div class="seg" data-viewsel><button data-v="list" data-i18n="viewList"></button><button data-v="tree" data-i18n="viewTree"></button></div></div>
       <label class="f"><span data-i18n="sortBy"></span><select id="spSort">
         <option value="dna" data-i18n="sDna"></option>
         <option value="evo" data-i18n="sEvo"></option>
         <option value="parc" data-i18n="sParc"></option>
       </select></label>
     </div>
+    <div class="row" style="margin-top:8px"><label class="chk"><input type="checkbox" id="spQ" class="pqsync"> <span data-i18n="dlQ"></span></label></div>
+    <div class="muted" style="margin-top:4px;font-size:12px" data-i18n="pQD"></div>
     <div class="muted" style="margin-top:8px;font-size:12px" data-i18n-html="spRules"></div>
     <div id="spInfo" style="margin-top:12px"></div>
     <div id="spOut" style="margin-top:10px"></div>
     <div class="muted" style="margin-top:12px;font-size:11px" data-i18n="spModNote"></div>
+  </div>
+</section>
+
+<!-- DIGIMON PLANNER -->
+<section class="tab" id="t-dlp">
+  <div class="dlgrid">
+    <div class="card dlform">
+      <h2 data-i18n="dlTitle"></h2>
+      <div class="muted" style="font-size:12px;margin:-4px 0 10px" data-i18n="dlHint"></div>
+      <div class="dlbar">
+        <label class="f" style="flex:1;min-width:150px"><span data-i18n="dlBuild"></span><select id="dlSel"></select></label>
+        <label class="f" style="flex:1;min-width:150px"><span data-i18n="dlBuildName"></span><input id="dlName"></label>
+      </div>
+      <div class="row" style="margin-top:8px;gap:6px">
+        <button class="mini" id="dlNew" data-i18n="dlNew"></button>
+        <button class="mini" id="dlDup" data-i18n="dlDup"></button>
+        <button class="mini" id="dlDel" data-i18n="dlDel"></button>
+        <span style="flex:1"></span>
+        <button class="mini" id="dlExp" data-i18n="dlExport"></button>
+        <button class="mini" id="dlExpAll" data-i18n="dlExportAll"></button>
+        <label class="mini" style="display:inline-block" tabindex="0"><span data-i18n="dlImport"></span><input type="file" id="dlImp" accept=".json,application/json" style="display:none"></label>
+      </div>
+      <div id="dlMsg" style="margin-top:8px"></div>
+
+      <h3 data-i18n="dlStartT"></h3>
+      <div class="muted" style="font-size:12px;margin:-4px 0 8px" data-i18n="dlStartHint"></div>
+      <div class="row">
+        <label class="f" style="flex:1;min-width:140px"><span data-i18n="colName"></span><input id="dlDigi" list="dlNames" data-i18n-ph="exAgumon"></label>
+        <label class="f"><span>DP</span><input id="dlDp" type="number" min="0" max="99" value="0" style="width:64px"></label>
+        <label class="f"><span data-i18n="dlLv"></span><input id="dlLv" type="number" min="1" max="99" placeholder="1" style="width:64px"></label>
+        <label class="f"><span data-i18n="dlMaxLv"></span><input id="dlMax" type="number" min="1" max="99" placeholder="—" style="width:72px"></label>
+      </div>
+      <div class="muted" style="font-size:11.5px;margin-top:6px" data-i18n="dlMaxRule"></div>
+      <div class="f" style="margin-top:8px"><span data-i18n="dlHas"></span>
+        <div class="row" style="gap:6px"><input id="dlHasIn" list="dlSkills" style="flex:1;min-width:140px"><button class="b sec" id="dlHasAdd" data-i18n="dlAdd"></button></div>
+        <div class="chips dlchips" id="dlHasChips"></div></div>
+
+      <h3 data-i18n="dlWantT"></h3>
+      <div class="row" style="gap:6px"><input id="dlWantIn" list="dlSkills" placeholder="Scissor Claw" style="flex:1;min-width:140px"><button class="b" id="dlWantAdd" data-i18n="dlAdd"></button></div>
+      <div class="chips dlchips" id="dlWantChips"></div>
+      <label class="f" style="margin-top:10px"><span data-i18n="dlFinal"></span><input id="dlFinal" list="dlNames" data-i18n-ph="dlFinalPh"></label>
+
+      <h3 data-i18n="dlModeT"></h3>
+      <div class="dlmodes" role="radiogroup">
+        <label class="dlmode"><input type="radio" name="dlMode" value="main" checked>
+          <svg viewBox="0 0 40 24" aria-hidden="true"><line x1="5" y1="12" x2="35" y2="12" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="4" fill="currentColor"/><circle cx="20" cy="12" r="4" fill="currentColor"/><circle cx="34" cy="12" r="4" fill="currentColor"/></svg>
+          <span><b data-i18n="dlModeMain"></b><small data-i18n="dlModeMainD"></small></span></label>
+        <label class="dlmode"><input type="radio" name="dlMode" value="part">
+          <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M5 5 Q18 5 22 12 M5 19 Q18 19 22 12 L35 12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="5" r="3.5" fill="currentColor"/><circle cx="6" cy="19" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="12" r="4" fill="currentColor"/></svg>
+          <span><b data-i18n="dlModePart"></b><small data-i18n="dlModePartD"></small></span></label>
+      </div>
+      <label class="dlmode dlq" style="margin-top:8px"><input type="checkbox" id="dlQ" checked>
+        <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M20 2 L30 12 L20 22 L10 12 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 7 L25 12 L20 17 L15 12 Z" fill="currentColor"/></svg>
+        <span><b data-i18n="dlQ"></b><small data-i18n="dlQD"></small></span></label>
+      <div class="row" style="margin-top:10px;align-items:end">
+        <label class="f" data-i18n-title="spPDpHint"><span data-i18n="dlPDp"></span><input id="dlPdp" type="number" min="0" max="99" value="0" style="width:80px"></label>
+        <button class="b" id="dlGo" data-i18n="dlGo" style="flex:1"></button>
+      </div>
+      <details style="margin-top:12px"><summary class="muted" style="cursor:pointer;font-size:13px" data-i18n="dlRulesT"></summary>
+        <div class="elsrc" style="font-size:12.5px" data-i18n-html="dlRules"></div></details>
+    </div>
+    <div class="card"><div id="dlOut"></div></div>
   </div>
 </section>
 
@@ -521,7 +651,7 @@ const DNA_SWAP = {};   // resultado normal -> [DP mínimo do filho, resultado no
   ev("Renamon","Kyubimon",0,null,RN); ev("Kyubimon","Taomon",0,null,RN);
   ev("Taomon","Sakuyamon",0,19,RN); ev("Taomon","Sakuyamon MM",20,null,RN);
   sk({n:"Diamond Storm", d:"Crystal shards hit all foes", x:"Mod: Pow 15 (in-game description)", t:"Attack", c:"Dano", a:"All Enemies", mp:8, p:7.5, e:"None", st:"Rookie", mod:RN});
-  sk({n:"Fox Tail Inferno", d:"Kyubimon's fire attack", x:"Power and MP not given in the patch notes", t:"Attack", c:"Dano", a:"?", mp:"?", p:"?", e:"Fire", st:"Champion", mod:RN});
+  sk({n:"Fox Tail Inferno", d:"Blue fox fire on one foe", x:"Mod: Pow 55 (in-game description)", t:"Attack", c:"Dano", a:"One Enemy", mp:12, p:27.5, e:"Fire", st:"Champion", mod:RN});
   sk({n:"Talisman of Light", d:"A hit removes one raised stat of the foe (DEF, then ATK, then SPD)", x:"A miss removes nothing. Does not remove Invincibility, Invisibility, Hung On Death or element rays. Mod: power 75", t:"Attack", c:"Remoção / reset de buffs e debuffs", a:"One Enemy", mp:20, p:37.5, e:"?", st:"Ultimate", mod:"DW2O 1.5.7"});
   sk({n:"Amethyst Wind", d:"Hits all foes", x:"No extra effect. Mod: power 85", t:"Attack", c:"Dano", a:"All Enemies", mp:70, p:42.5, e:"?", st:"Mega", mod:"DW2O 1.5.7"});
   sk({n:"Amethyst Mandala", d:"Cures Poison, Paralysis, Confusion, Seal and Rot, and restores lowered ATK/DEF/SPD on all allies", x:"Each ally gets a ward for 3 rounds (2 in PvP) that blocks the next status or stat-down; damage still goes through. Only skill that clears Rot", t:"Assist", c:"Cura de status", a:"All Allies", mp:100, p:0, e:"?", st:"Mega", mod:"DW2O 1.5.7"});
@@ -550,8 +680,45 @@ const DNA_SWAP = {};   // resultado normal -> [DP mínimo do filho, resultado no
     BlackGatomon:"None", LadyDevimon:"Darkness", Beelzemon:"Darkness", BeelStarmon:"Darkness",
     Gundramon:"Machine", "Omnimon Zwart":"Darkness"};
   DATA.digis.forEach(d=>{ if (SP[d.n]) d.sp = SP[d.n]; });
-  // podem ser pais de DNA (confirmado pelo jogador), mas os resultados ainda não são conhecidos
-  DATA.digis.forEach(d=>{ if (d.n==="Gundramon" || d.n==="Omnimon Zwart") d.dnaUnknown = true; });
+  // Omnimon Zwart pode ser pai de DNA (confirmado pelo jogador), mas os resultados ainda não são conhecidos
+  DATA.digis.forEach(d=>{ if (d.n==="Omnimon Zwart") d.dnaUnknown = true; });
+
+  // ----- 06/12/2026: conferido com o site DW2OGuides (adeptzeno1.github.io/DW2OGuides) -----
+  // Megidramon: Mega Virus do mod; Megadramon evolui para Machinedramon (DP 0–9) ou Megidramon (DP 10+).
+  add("Megidramon", "Mega", "Virus", "?", null, "DW2O",
+    {pt:"Evolui de Megadramon com DP 10+. Especialidade e skill ainda não confirmadas.",
+     en:"Evolves from Megadramon at DP 10+. Specialty and skill not confirmed yet.",
+     es:"Evoluciona de Megadramon con DP 10+. Especialidad y habilidad aún sin confirmar.",
+     id:"Berevolusi dari Megadramon dengan DP 10+. Spesialisasi dan skill belum dikonfirmasi."});
+  ev("Megadramon","Machinedramon",0,9,"DW2O"); ev("Megadramon","Megidramon",10,null,"DW2O");
+  // Piddomon → MagnaAngemon: a planilha tinha 0–6, sobrepondo Giromon (6+); o certo é 0–5
+  const pd = DATA.evos.find(e=>e[0]==="Piddomon" && e[1]==="MagnaAngemon"); if (pd) pd[3] = 5;
+  // diferenças com a planilha original: o jogador escolheu seguir o site (06/12/2026)
+  const dd1 = DATA.evos.find(e=>e[0]==="DemiDevimon" && e[1]==="IceDevimon"); if (dd1) dd1[3] = 2;
+  const dd2 = DATA.evos.find(e=>e[0]==="DemiDevimon" && e[1]==="Devimon"); if (dd2) dd2[2] = 3;
+  const setD = (n, o) => { const x = DATA.digis.find(d=>d.n===n); if (x) Object.assign(x, o); };
+  setD("BlackGatomon", {sp:"Darkness"}); setD("MasterTyrannomon", {sp:"None"});
+  setD("P-Sukamon", {sp:"Machine"}); /* Vademon fica Ultimate: evolui de Champions (Guardromon, P-Sukamon, Raremon); o site dizia Champion por engano */
+  // DNA com Digimons de fora da linha: o Digimon novo usa as mesmas fusões do Digimon original do seu grupo
+  const REP = {BlackGatomon:"Devimon", LadyDevimon:"Myotismon", Beelzemon:"Pierrotmon", BeelStarmon:"Pierrotmon",
+    Kyubimon:"Centarumon", Taomon:"Digitamamon", Sakuyamon:"P-Mamemon", Gundramon:"Machinedramon", Megidramon:"Machinedramon"};
+  const NEWD = new Set([...Object.keys(REP), "Renamon", "Sakuyamon MM", "Omnimon Zwart"]);
+  const key = (a,b) => a<b ? a+"|"+b : b+"|"+a;
+  const base = new Map(), have = new Set();
+  DATA.fus.forEach(([r,a,b])=>{ const A=DATA.names[a], B=DATA.names[b]; have.add(key(A,B)); if (!NEWD.has(A) && !NEWD.has(B)) base.set(key(A,B), r); });
+  const rep = n => REP[n] || n;
+  const news = Object.keys(REP), olds = DATA.names.filter(n=>!NEWD.has(n));
+  const addRep = (A,B) => { if (have.has(key(A,B))) return; const r = base.get(key(rep(A),rep(B))); if (r==null) return;
+    DATA.fus.push([r, idx(A), idx(B)]); have.add(key(A,B)); };
+  for (const X of news){ for (const P of olds) addRep(X,P); for (const Y of news) addRep(X,Y); }
+  // Sakuyamon MM tem fusões próprias (lista do site)
+  const MM = {Digitamamon:["Magnadramon","Seraphimon","P-Mamemon","SaberLeomon"], Etemon:["MetalEtemon"],
+    Megadramon:["Machinedramon","Gundramon","Megidramon"], MarineDevimon:["Puppetmon"], MetalMamemon:["H-Kabuterimon"],
+    Meteormon:["Jijimon","S-Mammothmon","Baihumon","M-Garurumon"], Okuwamon:["Diaboromon","GranKuwagamon"],
+    Piximon:["I-dramon","Phoenixmon","Gryphonmon"], Scorpiomon:["Rosemon"], SkullGreymon:["Pukumon"],
+    Tekkamon:["Pierrotmon","V-Myotismon","Beelzemon","BeelStarmon"], Triceramon:["Boltmon"],
+    Vermilimon:["MarineAngemon","Omnimon","WarGreymon","M-Seadramon","Preciomon"]};
+  for (const [r, ps] of Object.entries(MM)) for (const p of ps) if (!have.has(key("Sakuyamon MM",p))){ DATA.fus.push([idx(r), idx("Sakuyamon MM"), idx(p)]); have.add(key("Sakuyamon MM",p)); }
 })();
 const dnaChild = (r, dp) => { const s = DNA_SWAP[DATA.names[r]]; return (s && dp!=null && dp>=s[0]) ? DATA.names.indexOf(s[1]) : r; };
 
@@ -862,6 +1029,13 @@ const modTag = v => v ? ` <span class="tag" style="color:var(--accent2)" title="
 const stageTag = st => st ? `<span class="tag st-${esc(st)}">${esc(st)}</span>` : "";
 const link = n => `<a class="dl" data-go="${esc(n)}">${esc(n)}</a>`;
 const linkSt = n => `${link(n)} ${stageTag(D.get(n)?.st)}`;
+// lista de parceiros separada por estágio (Mega → Rookie)
+function partnersByStage(ps){
+  const g = new Map();
+  ps.forEach(x=>{ const st = D.get(N[x])?.st || "?"; if(!g.has(st)) g.set(st, []); g.get(st).push(x); });
+  const order = [...STAGES].reverse().concat([...g.keys()].filter(k=>!STAGES.includes(k)));
+  return order.filter(st=>g.has(st)).map(st=>`<div class="pstg">${st==="?"?`<span class="tag">?</span>`:stageTag(st)} <span class="muted">(${g.get(st).length})</span> ${g.get(st).map(x=>link(N[x])).join(", ")}</div>`).join("");
+}
 // imagens: arquivos em Image/Digimons/<nome>.png (Digimons fora do Digievolution Chart não têm imagem)
 const IMGS = new Set(["AeroVeedramon","Agumon","Airdramon","Akatorimon","Andromon","Angemon","Angewomon","Apemon","Baihumon","Bakemon","Betamon","Birdramon","Biyomon","Blossomon","BlueMeramon","Boltmon","Candlemon","Centarumon","Cherrymon","ClearAgumon","Clockmon","Coelamon","Crabmon","Cyclonemon","Darkrizamon","Datamon","Deltamon","DemiDevimon","Deramon","Devidramon","Devimon","Diaboromon","Digitamamon","Dokunemmon","Dolphmon","Dragomon","Drimogemon","D-Tyrannomon","Elecmon","Etemon","ExTyrannomon","Flamedramon","Flarerizamon","Floramon","Flymon","Frigimon","Gabumon","Garbagemon","Garudamon","Garurumon","Gatomon","Gazimon","Gekomon","Gesomon","Gigadramon","Giromon","Gizamon","Goburimon","Gomamon","Gotsumon","GranKuwagamon","Greymon","Gryphonmon","Guardromon","Gururumon","Hagurumon","H-Kabuterimon","Hyogamon","IceDevimon","Icemon","I-dramon","Ikkakumon","Jijimon","J-Mojyamon","Kabuterimon","Kimeramon","Kiwimon","Kokatorimon","Kunemon","Kuwagamon","Leomon","Lillymon","Machinedramon","MagnaAngemon","Magnadramon","Mamemon","Mammothmon","MarineAngemon","MarineDevimon","MasterTyrannomon","Megadramon","MegaSeadramon","Meramon","MetalEtemon","MetalGreymon","MetalMamemon","MetalTyrannomon","Meteormon","M-Garurumon","M-Kabuterimon","Mojyamon","Monochromon","Monzaemon","MoriShellmon","M-Seadramon","MudFrigimon","Mushroomon","Myotismon","Nanimon","N-Drimogemon","Ninjamon","Numemon","Octomon","Ogremon","Okuwamon","Omnimon","Otamamon","Palmon","Panjyamon","Patamon","Penguinmon","Phantomon","Phoenixmon","Piddomon","Pierrotmon","Piximon","P-Mamemon","Preciomon","P-Sukamon","Pukumon","Pumpkinmon","Puppetmon","Raidramon","Raremon","RedVegiemon","Rosemon","Saberdramon","SaberLeomon","SandYanmamon","Scorpiomon","Seadramon","Seraphimon","Shellmon","ShimaUnimon","ShogunGekomon","SkullGreymon","SkullMeramon","S-Mammothmon","SnowAgumon","SnowGoburimon","Soulmon","Starmon","Sukamon","Syakomon","Tankmon","Tapirmon","Tekkamon","Tentomon","Tinmon","Togemon","Tortomon","ToyAgumon","Triceramon","Tsukaimon","Tuskmon","Tyrannomon","Unimon","Vademon","Veedramon","Veemon","Vegiemon","Vermilimon","V-Myotismon","WarGreymon","WaruMonzaemon","WaruSeadramon","WereGarurumon","Whamon","Wizardmon","Woodmon","Yanmamon","Zudomon","BlackGatomon","LadyDevimon","Beelzemon","BeelStarmon","Gundramon","Renamon","Kyubimon","Taomon","Sakuyamon","Sakuyamon MM","Omnimon Zwart"]);
 const pic = (n, size="s") => IMGS.has(n)
@@ -1054,17 +1228,25 @@ for (const [from,l] of evoFrom) for (const e of l) evoEdge.set(K(IDX.get(from),I
 const NEXT = N.map(()=>new Set()), PREV = N.map(()=>new Set());
 for (const k of [...partnersOf.keys(), ...evoEdge.keys()]) { const a=Math.floor(k/1000), b=k%1000; NEXT[a].add(b); PREV[b].add(a); }
 const NEXTA = NEXT.map(s=>[...s]);
+const rkI = i => STAGES.indexOf(D.get(N[i])?.st);
+const partnersOfQ = new Map();
+for (const [k,l] of partnersOf){ const f = l.filter(p=>rkI(p) <= rkI(Math.floor(k/1000))); if (f.length) partnersOfQ.set(k, f); }
+const NEXTQ = N.map(()=>new Set()), PREVQ = N.map(()=>new Set());
+for (const k of [...partnersOfQ.keys(), ...evoEdge.keys()]) { const a=Math.floor(k/1000), b=k%1000; NEXTQ[a].add(b); PREVQ[b].add(a); }
+const NEXTAQ = NEXTQ.map(s=>[...s]);
+let PQ = false; try { PQ = localStorage.getItem("dw2guia.pq")==="1"; } catch(e) {}
+const PO = () => PQ ? partnersOfQ : partnersOf;
 const ROUTE_CAP = 250000, PAGE = 15;
 
 function planRoutes(s, t, extra){
   const dist = new Int16Array(N.length).fill(-1); dist[t]=0; let q=[t];
-  while(q.length){ const nq=[]; for(const x of q) for(const p of PREV[x]) if(dist[p]<0){ dist[p]=dist[x]+1; nq.push(p);} q=nq; }
+  while(q.length){ const nq=[]; for(const x of q) for(const p of (PQ?PREVQ:PREV)[x]) if(dist[p]<0){ dist[p]=dist[x]+1; nq.push(p);} q=nq; }
   if(dist[s]<0) return null;
   const m = dist[s], lim = m+extra, buckets = Array.from({length:extra+1},()=>[]);
   const seen = new Uint8Array(N.length), path=[s]; seen[s]=1; let total=0, trunc=false;
   (function rec(x){
     if(x===t){ buckets[path.length-1-m].push(Int16Array.from(path)); if(++total>=ROUTE_CAP) trunc=true; return; }
-    for(const r of NEXTA[x]){
+    for(const r of (PQ?NEXTAQ:NEXTA)[x]){
       if(trunc) return;
       if(seen[r]||dist[r]<0||path.length+dist[r]>lim) continue;
       seen[r]=1; path.push(r); rec(r); path.pop(); seen[r]=0;
@@ -1075,12 +1257,22 @@ function planRoutes(s, t, extra){
     for(let i=0;i<p.length-1;i++){
       const e=evoEdge.get(K(p[i],p[i+1]));
       if(e){ evo++; dp=Math.max(dp,e.min); }
-      else { dna++; minP=Math.min(minP,partnersOf.get(K(p[i],p[i+1])).length); }
+      else { dna++; minP=Math.min(minP,PO().get(K(p[i],p[i+1])).length); }
     }
     return {p,dna,evo,dp,minP:minP===Infinity?0:minP};
   }));
   return {m, routes, total, trunc};
 }
+
+// rotas levando o DP em conta: usa o mesmo motor do Planejador Skill (estado = Digimon + DP)
+function planRoutesDp(s, t, dp, pdp, extra){
+  const r = skillPlan(s, dp, pdp, new Set([t]), extra); if (!r) return null;
+  return {m:r.m, trunc:r.trunc, routes:r.routes.map(b=>b.map(x=>{ const p=x.p.map(spI), d=x.p.map(spD); let mx=0;
+    x.k.forEach((k,j)=>{ if (k==="evo") mx=Math.max(mx, evoEdge.get(K(p[j],p[j+1]))?.min||0); });
+    return {p, d, k:x.k, dna:x.dna, evo:x.evo, dp:mx, minP:x.minP}; }))};
+}
+const isEvo = (r,i) => r.k ? r.k[i]==="evo" : evoEdge.has(K(r.p[i],r.p[i+1]));
+const dpSm = d => d==null ? "" : ` <span class="muted" style="font-size:11px">DP ${d}</span>`;
 
 const SORTS = {
   dna:  (a,b)=>a.dna-b.dna || a.dp-b.dp || b.minP-a.minP,
@@ -1090,24 +1282,24 @@ const SORTS = {
 };
 const nm = i => `<span class="nm st-${esc(D.get(N[i])?.st)}">${esc(N[i])}</span>`;
 function routeLine(r){
-  const p=r.p; let h=nm(p[0]);
+  const p=r.p, d=r.d||[]; let h=nm(p[0])+dpSm(d[0]);
   for(let i=0;i<p.length-1;i++){
-    const e=evoEdge.get(K(p[i],p[i+1]));
+    const e=isEvo(r,i) && evoEdge.get(K(p[i],p[i+1]));
     if(e) h+=`<span class="cx ev">${T("evolves")} ${esc(dpTxt(e))}</span>`;
-    else { const ps=partnersOf.get(K(p[i],p[i+1])); h+=`<span class="cx dna">DNA + ${esc(N[ps[0]])}${ps.length>1?` <i>(+${ps.length-1})</i>`:""}${DPGATE.has(K(p[i],p[i+1]))?` · ${esc(T("gateDp",DPGATE.get(K(p[i],p[i+1]))))}`:""}</span>`; }
-    h+=nm(p[i+1]);
+    else { const ps=PO().get(K(p[i],p[i+1])); h+=`<span class="cx dna">DNA + ${esc(N[ps[0]])}${ps.length>1?` <i>(+${ps.length-1})</i>`:""}${DPGATE.has(K(p[i],p[i+1]))?` · ${esc(T("gateDp",DPGATE.get(K(p[i],p[i+1]))))}`:""}</span>`; }
+    h+=nm(p[i+1])+dpSm(d[i+1]);
   }
   return h;
 }
 function routeSteps(r){
-  const p=r.p; let h="";
+  const p=r.p, d=r.d||[]; let h="";
   for(let i=0;i<p.length-1;i++){
-    const a=N[p[i]], b=N[p[i+1]], e=evoEdge.get(K(p[i],p[i+1])), ps=partnersOf.get(K(p[i],p[i+1]))||[];
+    const a=N[p[i]], b=N[p[i+1]], e=isEvo(r,i) && evoEdge.get(K(p[i],p[i+1])), ps=PO().get(K(p[i],p[i+1]))||[];
     h+=`<div class="step"><div class="n">${i+1}</div><div class="body">`;
     if(e) h+=`<div class="eq">${linkSt(a)}<span class="op">${T("evolvesTo")}</span><strong>${link(b)}</strong> ${stageTag(D.get(b)?.st)} <span class="dp">${dpTxt(e)}</span></div>`;
-    else h+=`<div class="eq">${linkSt(a)}<span class="op">${T("dnaWith")}</span><span class="muted">${T("onePartner")}</span><span class="op">=</span><strong>${link(b)}</strong> ${stageTag(D.get(b)?.st)}</div>
-      <div style="margin-top:6px;font-size:13px">${T("partners")} (${ps.length}): ${ps.map(x=>link(N[x])).join(", ")}</div>`;
-    if(e && ps.length) h+=`<div class="muted" style="margin-top:6px;font-size:12px">${T("alsoDna")} ${ps.map(x=>link(N[x])).join(", ")}</div>`;
+    else h+=`<div class="eq">${linkSt(a)}<span class="op">${T("dnaWith")}</span><span class="muted">${T("onePartner")}</span><span class="op">=</span><strong>${link(b)}</strong> ${stageTag(D.get(b)?.st)}${d[i+1]!=null?` <span class="dp">DP ${d[i+1]}</span>`:""}</div>
+      <div style="margin-top:6px;font-size:13px">${T("partners")} (${ps.length}):${partnersByStage(ps)}</div>`;
+    if(e && ps.length) h+=`<div class="muted" style="margin-top:6px;font-size:12px">${T("alsoDna")}${partnersByStage(ps)}</div>`;
     h+=`</div></div>`;
   }
   return h;
@@ -1118,10 +1310,11 @@ function renderP(){
   const h=resolve($("#pHave").value), w=resolve($("#pWant").value), extra=+$("#pExtra").value;
   if(!h||!w){ $("#pOut").innerHTML=`<div class="msg">${T("pickBoth")}</div>`; return; }
   if(h===w){ $("#pOut").innerHTML=`<div class="msg">${T("alreadyHave")}</div>`; return; }
-  const key=h+"|"+w+"|"+extra;
+  const dp=cleanDp($("#pDp").value), pdp=cleanDp($("#pPDp").value);
+  const key=[h,w,extra,PQ,dp,pdp].join("|");
   if(planCache.key!==key){
     $("#pOut").innerHTML=`<div class="msg">${T("calc")}</div>`;
-    setTimeout(()=>{ planCache={key,res:planRoutes(IDX.get(h),IDX.get(w),extra)}; planPages=planCache.res?planCache.res.routes.map(()=>0):[]; drawP(h,w); }, 10);
+    setTimeout(()=>{ planCache={key,res:planRoutesDp(IDX.get(h),IDX.get(w),dp,pdp,extra)}; planPages=planCache.res?planCache.res.routes.map(()=>0):[]; drawP(h,w); }, 10);
     return;
   }
   drawP(h,w);
@@ -1131,18 +1324,18 @@ function drawP(h,w){
   if(!res){
     const ti=IDX.get(w);
     const why = PREV[ti].size===0 ? " "+T("notGen", esc(w)) : "";
-    $("#pOut").innerHTML=`<div class="msg">${T("noRoute", esc(h), esc(w))}${why}</div>`; return;
+    $("#pOut").innerHTML=`<div class="msg">${T("noRoute", esc(h), esc(w))}${why} (DP ${cleanDp($("#pDp").value)})${why?"":"<br>"+T("spNoRouteDp")}</div>`; return;
   }
   const f=$("#pFilt").value.trim().toLowerCase(), sorter=SORTS[$("#pSort").value];
   let hit=null;
   if(f){ hit=new Uint8Array(N.length); N.forEach((n,i)=>{ if(n.toLowerCase().includes(f)) hit[i]=1; }); }
   const uses = r => { if(!hit) return true; const p=r.p;
     for(let i=0;i<p.length;i++){ if(hit[p[i]]) return true;
-      if(i<p.length-1 && !evoEdge.has(K(p[i],p[i+1]))) for(const x of partnersOf.get(K(p[i],p[i+1]))) if(hit[x]) return true; }
+      if(i<p.length-1 && !isEvo(r,i)) for(const x of PO().get(K(p[i],p[i+1]))) if(hit[x]) return true; }
     return false; };
   let html = `<div style="margin-bottom:12px">${T("shortest", res.m, link(h), link(w))}`
     + res.routes.map((l,i)=>T("nRoutes", fmt(l.length), res.m+i)).join(" · ") + `.</div>`;
-  if(res.trunc) html += `<div class="msg" style="margin-bottom:12px">${T("capped", fmt(ROUTE_CAP))}</div>`;
+  if(res.trunc) html += `<div class="msg" style="margin-bottom:12px">${T("capped", fmt(SP_CAP))}</div>`;
   res.routes.forEach((list,bi)=>{
     const L = list.filter(uses).sort(sorter);
     const pages = Math.max(1,Math.ceil(L.length/PAGE)); if(planPages[bi]>=pages) planPages[bi]=0;
@@ -1150,18 +1343,23 @@ function drawP(h,w){
     const title = bi===0 ? T("bestTitle", res.m) : T("sugTitle", bi, res.m+bi);
     html += `<h3 style="margin-top:18px">${title} <span class="muted" style="text-transform:none">(${fmt(L.length)}${f?` ${T("of")} ${fmt(list.length)}`:""})</span></h3>`;
     if(!L.length){ html+=`<div class="muted">${T("noRouteF", !!f)}</div>`; return; }
-    html += slice.map((r,i)=>`<details class="route"><summary><span class="rn">${pg*PAGE+i+1}</span><span class="rl">${routeLine(r)}</span>
+    html += VIEW==="tree" ? cascadeDna(slice) : slice.map((r,i)=>`<details class="route"><summary><span class="rn">${pg*PAGE+i+1}</span><span class="rl">${routeLine(r)}</span>
       <span class="rm">${r.dna} DNA · ${r.evo} evo${r.dp?` · DP ${r.dp}+`:""}</span></summary><div class="rs">${routeSteps(r)}</div></details>`).join("");
     if(pages>1) html += `<div class="pager"><button class="b sec" data-pg="${bi}" data-d="-1" ${pg===0?"disabled":""}>${T("prev")}</button>
       <span class="muted">${T("page", pg+1, fmt(pages))}</span><button class="b sec" data-pg="${bi}" data-d="1" ${pg>=pages-1?"disabled":""}>${T("next")}</button></div>`;
   });
-  $("#pOut").innerHTML = html;
+  $("#pOut").innerHTML = html; centerCascades($("#pOut"));
 }
 $("#pOut").addEventListener("click", e=>{ const b=e.target.closest("[data-pg]"); if(!b) return;
   planPages[+b.dataset.pg]+= +b.dataset.d; drawP(resolve($("#pHave").value),resolve($("#pWant").value)); });
-["#pHave","#pWant","#pExtra"].forEach(s=>$(s).addEventListener("input",renderP));
+["#pHave","#pWant","#pExtra","#pDp","#pPDp"].forEach(s=>$(s).addEventListener("input",renderP));
 ["#pSort","#pFilt"].forEach(s=>$(s).addEventListener("input",()=>{ planPages=planPages.map(()=>0); renderP(); }));
 $("#pSwap").onclick=()=>{ const t=$("#pHave").value; $("#pHave").value=$("#pWant").value; $("#pWant").value=t; renderP(); };
+// "Manter a Quality" do Planejador DNA e do Planejador Skill: uma configuração só
+document.querySelectorAll(".pqsync").forEach(cb=>{ cb.checked = PQ; cb.addEventListener("change", e=>{
+  PQ = e.target.checked; document.querySelectorAll(".pqsync").forEach(x=>x.checked = PQ);
+  try { localStorage.setItem("dw2guia.pq", PQ?"1":"0"); } catch(err) {}
+  planPages = []; renderP(); if (typeof renderSp === "function") renderSp(); }); });
 
 // ---------- SKILLS ----------
 DATA.skills.forEach(s=>s.who=(learners.get(s.n)||[]).sort().join(", "));
@@ -1794,7 +1992,7 @@ function spNext(s, pdp){   // estados seguintes: [estado, tipo]
   const i = Math.floor(s/SP_DPM), dp = s%SP_DPM, out = [];
   for (const e of (evoFrom.get(N[i])||[])) if (dpOk(e,dp)) out.push([IDX.get(e.to)*SP_DPM+dp, "evo"]);
   if (FUSP.has(i)){ const nd = Math.min(SP_DPCAP, Math.max(dp,pdp)+1), seen = new Set();
-    for (const [, r] of (byParent.get(i)||[])) if (!seen.has(r)){ seen.add(r); out.push([dnaChild(r,nd)*SP_DPM+nd, "dna"]); } }
+    for (const [pp, r] of (byParent.get(i)||[])) if (!seen.has(r) && (!PQ || rkI(pp) <= rkI(i))){ seen.add(r); out.push([dnaChild(r,nd)*SP_DPM+nd, "dna"]); } }
   return out;
 }
 function skillPlan(hi, dp0, pdp, goals, extra){
@@ -1828,7 +2026,7 @@ function skillPlan(hi, dp0, pdp, goals, extra){
     }
   })(start);
   const routes = buckets.map(b=>b.map(r=>{ let dna=0, evo=0, minP=Infinity;
-    r.k.forEach((k,j)=>{ if (k==="evo") evo++; else { dna++; minP=Math.min(minP,(partnersOf.get(K(Math.floor(r.p[j]/SP_DPM),Math.floor(r.p[j+1]/SP_DPM)))||[]).length); } });
+    r.k.forEach((k,j)=>{ if (k==="evo") evo++; else { dna++; minP=Math.min(minP,(PO().get(K(Math.floor(r.p[j]/SP_DPM),Math.floor(r.p[j+1]/SP_DPM)))||[]).length); } });
     return {...r, dna, evo, dp:0, minP:minP===Infinity?0:minP}; }));
   return {m, routes, trunc};
 }
@@ -1837,16 +2035,16 @@ function spLine(r, skill){
   let h = `${nm(spI(r.p[0]))} <span class="muted" style="font-size:11px">DP ${spD(r.p[0])}</span>`;
   r.k.forEach((k,j)=>{ const a=spI(r.p[j]), b=spI(r.p[j+1]);
     if (k==="evo") h += `<span class="cx ev">${T("evolves")} ${esc(dpTxt(evoEdge.get(K(a,b))))}</span>`;
-    else { const ps=partnersOf.get(K(a,b))||[]; h += `<span class="cx dna">DNA + ${esc(N[ps[0]])}${ps.length>1?` <i>(+${ps.length-1})</i>`:""}</span>`; }
+    else { const ps=PO().get(K(a,b))||[]; h += `<span class="cx dna">DNA + ${esc(N[ps[0]])}${ps.length>1?` <i>(+${ps.length-1})</i>`:""}</span>`; }
     h += `${nm(b)} <span class="muted" style="font-size:11px">DP ${spD(r.p[j+1])}</span>`;
   });
   return h + ` <span class="tag new">✓ ${esc(T("spLearnsHere", skill))}</span>`;
 }
 function spSteps(r){
-  return r.k.map((k,j)=>{ const a=N[spI(r.p[j])], b=N[spI(r.p[j+1])], ps=partnersOf.get(K(spI(r.p[j]),spI(r.p[j+1])))||[];
+  return r.k.map((k,j)=>{ const a=N[spI(r.p[j])], b=N[spI(r.p[j+1])], ps=PO().get(K(spI(r.p[j]),spI(r.p[j+1])))||[];
     const body = k==="evo" ? `<div class="eq">${T("spEvoStep", picSt(a), `${pic(b)} <strong>${link(b)}</strong> ${stageTag(D.get(b)?.st)}`, dpTxt(evoEdge.get(K(spI(r.p[j]),spI(r.p[j+1])))))}</div>`
       : `<div class="eq">${T("spDnaStep", picSt(a), `${pic(b)} <strong>${link(b)}</strong> ${stageTag(D.get(b)?.st)}`, spD(r.p[j+1]))}</div>
-         <div style="margin-top:6px;font-size:13px">${T("partners")} (${ps.length}): ${ps.map(x=>link(N[x])).join(", ")}</div>`;
+         <div style="margin-top:6px;font-size:13px">${T("partners")} (${ps.length}):${partnersByStage(ps)}</div>`;
     return `<div class="step"><div class="n">${j+1}</div><div class="body">${body}</div></div>`; }).join("");
 }
 let spCache = {key:null, res:null}, spPages = [];
@@ -1859,7 +2057,7 @@ function renderSp(){
   if (!lrn.length){ out.innerHTML = `<div class="msg">${T("spNoLearner", esc(sk))}</div>`; return; }
   if (!h){ out.innerHTML = `<div class="msg">${T("pickBoth")}</div>`; return; }
   if (lrn.includes(h)){ out.innerHTML = `<div class="msg">${T("spAlready", esc(h), esc(sk))}</div>`; return; }
-  const key = [h,sk,dp,pdp,extra].join("|");
+  const key = [h,sk,dp,pdp,extra,PQ].join("|");
   if (spCache.key!==key){
     out.innerHTML = `<div class="msg">${T("calc")}</div>`;
     setTimeout(()=>{ spCache = {key, res: skillPlan(IDX.get(h), dp, pdp, new Set(lrn.map(n=>IDX.get(n))), extra)}; spPages = spCache.res ? spCache.res.routes.map(()=>0) : []; drawSp(h, sk, dp); }, 10);
@@ -1878,12 +2076,12 @@ function drawSp(h, sk, dp){
     const pg = spPages[bi], slice = L.slice(pg*PAGE,(pg+1)*PAGE);
     html += `<h3 style="margin-top:18px">${bi===0 ? T("bestTitle", res.m) : T("sugTitle", bi, res.m+bi)} <span class="muted" style="text-transform:none">(${fmt(L.length)})</span></h3>`;
     if (!L.length){ html += `<div class="muted">${T("noRouteF", false)}</div>`; return; }
-    html += slice.map((r,i)=>`<details class="route"><summary><span class="rn">${pg*PAGE+i+1}</span><span class="rl">${spLine(r, sk)}</span>
+    html += VIEW==="tree" ? cascadeSp(slice, sk) : slice.map((r,i)=>`<details class="route"><summary><span class="rn">${pg*PAGE+i+1}</span><span class="rl">${spLine(r, sk)}</span>
       <span class="rm">${r.dna} DNA · ${r.evo} evo</span></summary><div class="rs">${spSteps(r)}</div></details>`).join("");
     if (pages>1) html += `<div class="pager"><button class="b sec" data-spg="${bi}" data-d="-1" ${pg===0?"disabled":""}>${T("prev")}</button>
       <span class="muted">${T("page", pg+1, fmt(pages))}</span><button class="b sec" data-spg="${bi}" data-d="1" ${pg>=pages-1?"disabled":""}>${T("next")}</button></div>`;
   });
-  out.innerHTML = html;
+  out.innerHTML = html; centerCascades(out);
 }
 $("#spOut").addEventListener("click", e=>{ const b=e.target.closest("[data-spg]"); if(!b) return;
   spPages[+b.dataset.spg] += +b.dataset.d; drawSp(resolve($("#spHave").value), resolveSkill($("#spSkill").value), cleanDp($("#spDp").value)); });
@@ -2062,6 +2260,548 @@ const CAT_ID = {
 };
 for (const [k,v] of Object.entries(CAT_ID)) if (CAT_I18N[k]) CAT_I18N[k][2] = v;
 
+// ---------- VISÃO EM CASCATA dos planejadores ----------
+Object.assign(I18N.pt, {viewLbl:"Exibição", viewList:"Lista", viewTree:"Cascata",
+  viewHint:"Cascata: cada ramo é uma rota desta página, começando pelo seu Digimon. Rotas que começam igual dividem o mesmo tronco. Clique e arraste dentro da caixa para navegar; clique no nome de um Digimon para abrir a ficha."});
+Object.assign(I18N.en, {viewLbl:"View", viewList:"List", viewTree:"Cascade",
+  viewHint:"Cascade: each branch is one route on this page, starting from your Digimon. Routes that start the same share the same trunk. Click and drag inside the box to move around; click a Digimon's name to open its sheet."});
+Object.assign(I18N.es, {viewLbl:"Vista", viewList:"Lista", viewTree:"Cascada",
+  viewHint:"Cascada: cada rama es una ruta de esta página, empezando por tu Digimon. Las rutas que empiezan igual comparten el mismo tronco. Haz clic y arrastra dentro de la caja para moverte; haz clic en el nombre de un Digimon para abrir su ficha."});
+Object.assign(I18N.id, {viewLbl:"Tampilan", viewList:"Daftar", viewTree:"Bertingkat",
+  viewHint:"Bertingkat: setiap cabang adalah satu rute di halaman ini, dimulai dari Digimon-mu. Rute yang awalnya sama berbagi batang yang sama. Klik dan seret di dalam kotak untuk bergerak; klik nama Digimon untuk membuka datanya."});
+let VIEW = "tree";
+try { const v = localStorage.getItem("dw2guia.view"); if (v==="list" || v==="tree") VIEW = v; } catch(e) {}
+const TY_CLS = {Vaccine:"tyV", Data:"tyD", Virus:"tyX"};
+const tyTag = n => { const t = D.get(n)?.ty; return t ? `<span class="tag ${TY_CLS[t]||""}">${esc(t)}</span>` : ""; };
+// steps: [{i, dp?}], edges: [{kind:"dna"|"ev", html}] (edges[j] leva de steps[j] a steps[j+1])
+function cascadeHTML(routes, goalNote){
+  const root = {i:routes[0].steps[0].i, dp:routes[0].steps[0].dp, kids:new Map()};
+  for (const r of routes){ let cur = root;
+    for (let j=1;j<r.steps.length;j++){ const s=r.steps[j], e=r.edges[j-1], k=e.kind+e.html+"|"+s.i+"|"+(s.dp??"");
+      if (!cur.kids.has(k)) cur.kids.set(k, {i:s.i, dp:s.dp, edge:e, kids:new Map(), goal:j===r.steps.length-1});
+      cur = cur.kids.get(k); } }
+  const card = (nd, isRoot) => { const n = N[nd.i];
+    return `<div class="gcard${isRoot?" own":""}${nd.goal?" goal":""}"><div class="gn">${pic(n)} ${link(n)}</div>
+      <div class="gs">${stageTag(D.get(n)?.st)} ${tyTag(n)}${nd.dp!=null?` <span class="dp">DP ${nd.dp}</span>`:""}</div>${nd.goal&&goalNote?`<div class="ok">✓ ${esc(goalNote)}</div>`:""}</div>`; };
+  const render = (nd, isRoot) => `<div class="gt">${nd.edge?`<div class="glbl ${nd.edge.kind}">${nd.edge.html}</div>`:""}${card(nd,isRoot)}${
+    nd.kids.size?`<div class="gkids">${[...nd.kids.values()].map(c=>render(c,false)).join("")}</div>`:""}</div>`;
+  return `<div class="muted" style="font-size:12px;margin:2px 0 6px">${T("viewHint")}</div><div class="czwrap"><div class="gwrap cz">${render(root,true)}</div></div>`;
+}
+const dnaEdgeHtml = (a,b,gate,map=partnersOf) => { const ps = map.get(K(a,b))||[];
+  return `DNA + ${esc(N[ps[0]])}${ps.length>1?` <i>(+${ps.length-1})</i>`:""}${gate!=null?` · ${esc(T("gateDp",gate))}`:""}`; };
+function cascadeDna(list){
+  if (!list.length) return "";
+  return cascadeHTML(list.map(r=>{ const p=r.p, steps=[], edges=[];
+    for (let i=0;i<p.length;i++) steps.push(r.d ? {i:p[i], dp:r.d[i]} : {i:p[i]});
+    for (let i=0;i<p.length-1;i++){ const e=isEvo(r,i) && evoEdge.get(K(p[i],p[i+1]));
+      edges.push(e ? {kind:"ev", html:`${T("evolves")} ${esc(dpTxt(e))}`} : {kind:"dna", html:dnaEdgeHtml(p[i],p[i+1],DPGATE.get(K(p[i],p[i+1])),PO())}); }
+    return {steps, edges}; }), null);
+}
+function cascadeSp(list, skill){
+  if (!list.length) return "";
+  return cascadeHTML(list.map(r=>{ const steps=r.p.map(s=>({i:spI(s), dp:spD(s)})), edges=r.k.map((k,j)=>{ const a=spI(r.p[j]), b=spI(r.p[j+1]);
+      return k==="evo" ? {kind:"ev", html:`${T("evolves")} ${esc(dpTxt(evoEdge.get(K(a,b))))}`} : {kind:"dna", html:dnaEdgeHtml(a,b,null,PO())}; });
+    return {steps, edges}; }), T("spLearnsHere", skill));
+}
+// clicar e arrastar dentro da cascata (mouse/caneta); no toque fica a rolagem nativa.
+// Um clique sem arrastar continua abrindo a ficha do Digimon; depois de arrastar, o clique é ignorado.
+(function(){
+  let drag = null;
+  document.addEventListener("pointerdown", e=>{
+    if (e.pointerType==="touch" || e.button!==0) return;
+    const w = e.target.closest(".czwrap .gwrap"); if (!w) return;
+    drag = {w, x:e.clientX, y:e.clientY, sl:w.scrollLeft, st:w.scrollTop, moved:false, id:e.pointerId};
+  });
+  document.addEventListener("pointermove", e=>{
+    if (!drag || e.pointerId!==drag.id) return;
+    const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+    if (!drag.moved){ if (Math.hypot(dx,dy) < 5) return;
+      drag.moved = true; drag.w.classList.add("dragging"); try { drag.w.setPointerCapture(e.pointerId); } catch(err) {} }
+    drag.w.scrollLeft = drag.sl - dx; drag.w.scrollTop = drag.st - dy; e.preventDefault();
+  });
+  const end = e=>{
+    if (!drag || (e.pointerId!==undefined && e.pointerId!==drag.id)) return;
+    const w = drag.w, moved = drag.moved; drag = null; w.classList.remove("dragging");
+    if (moved){ const stop = ev=>{ ev.preventDefault(); ev.stopPropagation(); };
+      w.addEventListener("click", stop, {capture:true, once:true});
+      setTimeout(()=>w.removeEventListener("click", stop, {capture:true}), 0); }
+  };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+})();
+// a cascata larga abre centralizada no Digimon de partida (que fica no meio do topo)
+function centerCascades(box){ box.querySelectorAll(".czwrap .gwrap").forEach(w=>{ w.scrollLeft = Math.max(0, (w.scrollWidth - w.clientWidth)/2); }); }
+function syncViewSel(){ document.querySelectorAll("[data-viewsel] button").forEach(b=>b.classList.toggle("on", b.dataset.v===VIEW)); }
+document.querySelectorAll("[data-viewsel]").forEach(el=>el.addEventListener("click", e=>{
+  const b = e.target.closest("button[data-v]"); if (!b || b.dataset.v===VIEW) return;
+  VIEW = b.dataset.v; try { localStorage.setItem("dw2guia.view", VIEW); } catch(err) {}
+  syncViewSel();
+  if (planCache.res) drawP(resolve($("#pHave").value), resolve($("#pWant").value));
+  if (spCache.res) drawSp(resolve($("#spHave").value), resolveSkill($("#spSkill").value), cleanDp($("#spDp").value));
+}));
+syncViewSel();
+
+// ---------- DIGIMON PLANNER (build com várias skills + Digimon final; regras do código original do jogo) ----------
+Object.assign(I18N.pt, {
+  tabDl:"Digimon Planner", dlTitle:"Digimon Planner",
+  dlHint:"Monte uma build: o Digimon que você tem, as skills que quer e o Digimon final. O planner monta a rota de evoluções e DNA, na ordem que dá menos etapas.",
+  dlBuild:"Build", dlBuildName:"Nome da build", dlNew:"Nova", dlDup:"Duplicar", dlDel:"Excluir", dlDelQ:"Excluir esta build?",
+  dlExport:"Exportar esta", dlExportAll:"Exportar todas", dlImport:"Importar", dlImported:n=>`${n} build(s) importada(s).`, dlImportErr:"Arquivo inválido: não encontrei builds nele.", dlDefName:n=>`Build ${n}`,
+  dlStartT:"Meu Digimon (opcional)", dlStartHint:"Deixe vazio para começar do Rookie mais perto do objetivo (DP 0, Lv 1).",
+  dlLv:"Nível", dlMaxLv:"Lv máx", dlHas:"Skills que ele já sabe (opcional)", dlWantT:"Skills que eu quero", dlAdd:"Adicionar",
+  dlFinal:"Digimon final", dlFinalPh:"opcional", dlModeT:"Como conseguir as skills",
+  dlModeMain:"Só a linha principal", dlModeMainD:"O seu Digimon aprende cada skill virando a forma que a ensina. A rota pode ser mais longa, mas não depende de parceiros com skills.",
+  dlModePart:"Aceitar herança do parceiro", dlModePartD:"Vale fundir com um parceiro que já sabe a skill: o filho herda as skills dos dois pais. A rota fica mais curta, mas você precisa ter esse parceiro com a skill aprendida.",
+  dlPDp:"DP dos parceiros", dlGo:"Montar rota", dlRulesT:"Regras usadas (código original do jogo)",
+  dlRules:`<ul>
+    <li>DNA: o filho nasce com o <b>maior DP dos pais + 1</b>, no Lv 1 (filho Rookie), 11 (Champion), 21 (Ultimate) ou 31 (Mega). Na prática: C + qualquer → Lv 1; U+U ou U+M → Lv 11; M+M → Lv 21.</li>
+    <li>Lv máx do filho = Lv do pai mais alto + Lv do outro ÷ 5. Leve os pais ao Lv máx antes do DNA para não perder nível.</li>
+    <li>O filho nasce sabendo a própria skill e a mais forte dos pais que ele pode usar. As outras skills que os pais <b>já sabiam</b> vão para a fila; o que estava só na fila dos pais se perde.</li>
+    <li>Da fila, ele só aprende skills do estágio atual ou abaixo. Ao chegar num Lv terminado em 2, 3 ou 4 aprende uma parte (¼, ⅓ e ½ da fila, +1); nos outros níveis aprende tudo o que puder.</li>
+    <li>Evolução no Lv 11, 21 e 31; a forma nova aprende a própria skill no próximo nível.</li>
+    <li>Máximo de 12 skills: se passar, o jogo pede para escolher quais manter.</li></ul>`,
+  dlNeedSome:"Escolha pelo menos uma skill ou o Digimon final.", dlNoLearner:s=>`Nenhum Digimon aprende “${s}” nos dados do guia.`,
+  dlTooMany:"Peça no máximo 10 skills de uma vez.", dlCalc:"Montando a rota…", dlReady:"O seu Digimon já é o Digimon final e já sabe todas as skills pedidas.",
+  dlNone:"Não encontrei rota (até 30 etapas). Tente “Aceitar herança do parceiro”, aumentar o DP dos parceiros ou pedir menos skills.",
+  dlTooBig:"A busca ficou grande demais. Peça menos skills de uma vez ou informe o Digimon final.",
+  dlOver12:n=>`São ${n} skills entre as que ele já sabe e as pedidas: acima de 12, o jogo obriga a escolher 12 para manter.`,
+  dlSummary:(st,d,e)=>`Rota com <b>${st}</b> etapa(s): ${d} DNA e ${e} evolução(ões).`,
+  dlRepeat:n=>`↻ repetir ×${n}`, dlLearn:s=>`aprende ${s}`, dlQueue:(s,st)=>`${s} na fila (aprende como ${st})`, dlLost:s=>`perde ${s}`,
+  dlBorn:lv=>`nasce no Lv ${lv}`, dlEvoAt:(dp,lv)=>`evolui ${dp} · Lv ${lv}`, dlStart:"início", dlGoal:"objetivo",
+  dlLvWarn:"Antes de cada DNA, leve os pais ao Lv máx: o Lv máx do filho é o Lv do pai mais alto + o Lv do outro ÷ 5.",
+  dlMaxLvBad:(mx,req)=>`Lv máx ${mx} não chega ao Lv ${req} para evoluir.`,
+  dlStepsT:"Passo a passo",
+  dlSEvo:(a,b,lv,dp)=>`Leve ${a} até o Lv ${lv} (DP ${dp}) para evoluir em ${b}.`,
+  dlSDna:(a,p,c,dp,lv)=>`DNA de ${a} com ${p} → ${c} (DP ${dp}, nasce no Lv ${lv}).`,
+  dlSLearn:(n,s)=>`${n} aprende ${s}.`, dlSQueue:s=>`${s} entra na fila e é aprendida ao subir de nível.`,
+  dlSWait:(s,st)=>`${s} fica na fila até virar ${st}; não faça outro DNA antes disso ou ela se perde.`,
+  dlSRep:(n,t)=>`Repita ${n} vezes: ${t}`, dlPartnerKnows:s=>`já sabendo ${s}`, dlAnyPartner:"qualquer um destes",
+  dlDrag:"A linha segue para a direita a cada evolução; no DNA aparece o parceiro (+) e o filho começa a linha de baixo. Clique e arraste dentro da caixa para navegar; clique no nome de um Digimon para abrir a ficha.",
+});
+Object.assign(I18N.en, {
+  tabDl:"Digimon Planner", dlTitle:"Digimon Planner",
+  dlHint:"Build a plan: the Digimon you have, the skills you want and the final Digimon. The planner builds the route of evolutions and DNA, in the order with the fewest steps.",
+  dlBuild:"Build", dlBuildName:"Build name", dlNew:"New", dlDup:"Duplicate", dlDel:"Delete", dlDelQ:"Delete this build?",
+  dlExport:"Export this", dlExportAll:"Export all", dlImport:"Import", dlImported:n=>`${n} build(s) imported.`, dlImportErr:"Invalid file: no builds found in it.", dlDefName:n=>`Build ${n}`,
+  dlStartT:"My Digimon (optional)", dlStartHint:"Leave empty to start from the Rookie closest to the goal (DP 0, Lv 1).",
+  dlLv:"Level", dlMaxLv:"Max Lv", dlHas:"Skills it already knows (optional)", dlWantT:"Skills I want", dlAdd:"Add",
+  dlFinal:"Final Digimon", dlFinalPh:"optional", dlModeT:"How to get the skills",
+  dlModeMain:"Main line only", dlModeMainD:"Your Digimon learns each skill by becoming the form that teaches it. The route may be longer, but it doesn't depend on partners with skills.",
+  dlModePart:"Accept partner inheritance", dlModePartD:"Fusing with a partner that already knows the skill is allowed: the child inherits both parents' skills. Shorter route, but you need that partner with the skill learned.",
+  dlPDp:"Partners' DP", dlGo:"Build route", dlRulesT:"Rules used (original game code)",
+  dlRules:`<ul>
+    <li>DNA: the child is born with the <b>parents' highest DP + 1</b>, at Lv 1 (Rookie child), 11 (Champion), 21 (Ultimate) or 31 (Mega). In practice: C + anything → Lv 1; U+U or U+M → Lv 11; M+M → Lv 21.</li>
+    <li>Child's max Lv = higher parent's Lv + the other's Lv ÷ 5. Bring the parents to max Lv before DNA to avoid losing levels.</li>
+    <li>The child is born knowing its own skill and the parents' strongest skill it can use. The other skills the parents <b>already knew</b> go to the queue; whatever was only queued in the parents is lost.</li>
+    <li>From the queue it only learns skills of its current stage or lower. On reaching a Lv ending in 2, 3 or 4 it learns part of it (¼, ⅓ and ½ of the queue, +1); on other levels it learns everything it can.</li>
+    <li>Evolution at Lv 11, 21 and 31; the new form learns its own skill at the next level.</li>
+    <li>12 skills max: beyond that the game asks which ones to keep.</li></ul>`,
+  dlNeedSome:"Pick at least one skill or the final Digimon.", dlNoLearner:s=>`No Digimon in the guide's data learns “${s}”.`,
+  dlTooMany:"Ask for 10 skills at most at once.", dlCalc:"Building the route…", dlReady:"Your Digimon already is the final Digimon and knows every skill asked.",
+  dlNone:"No route found (up to 30 steps). Try “Accept partner inheritance”, a higher partners' DP or fewer skills.",
+  dlTooBig:"The search got too big. Ask for fewer skills at once or set the final Digimon.",
+  dlOver12:n=>`That is ${n} skills between the ones it knows and the ones asked: above 12, the game makes you pick 12 to keep.`,
+  dlSummary:(st,d,e)=>`Route with <b>${st}</b> step(s): ${d} DNA and ${e} evolution(s).`,
+  dlRepeat:n=>`↻ repeat ×${n}`, dlLearn:s=>`learns ${s}`, dlQueue:(s,st)=>`${s} queued (learned as ${st})`, dlLost:s=>`loses ${s}`,
+  dlBorn:lv=>`born at Lv ${lv}`, dlEvoAt:(dp,lv)=>`evolves ${dp} · Lv ${lv}`, dlStart:"start", dlGoal:"goal",
+  dlLvWarn:"Before each DNA, bring the parents to max Lv: the child's max Lv is the higher parent's Lv + the other's Lv ÷ 5.",
+  dlMaxLvBad:(mx,req)=>`Max Lv ${mx} doesn't reach Lv ${req} to evolve.`,
+  dlStepsT:"Step by step",
+  dlSEvo:(a,b,lv,dp)=>`Level ${a} to Lv ${lv} (DP ${dp}) to evolve into ${b}.`,
+  dlSDna:(a,p,c,dp,lv)=>`DNA ${a} with ${p} → ${c} (DP ${dp}, born at Lv ${lv}).`,
+  dlSLearn:(n,s)=>`${n} learns ${s}.`, dlSQueue:s=>`${s} goes to the queue and is learned when leveling up.`,
+  dlSWait:(s,st)=>`${s} stays queued until it becomes ${st}; don't do another DNA before that or it is lost.`,
+  dlSRep:(n,t)=>`Repeat ${n} times: ${t}`, dlPartnerKnows:s=>`already knowing ${s}`, dlAnyPartner:"any of these",
+  dlDrag:"The line moves right with each evolution; at each DNA the partner shows up (+) and the child starts the next line. Click and drag inside the box to move around; click a Digimon's name to open its sheet.",
+});
+Object.assign(I18N.es, {
+  tabDl:"Digimon Planner", dlTitle:"Digimon Planner",
+  dlHint:"Arma una build: el Digimon que tienes, las habilidades que quieres y el Digimon final. El planner arma la ruta de evoluciones y DNA, en el orden con menos pasos.",
+  dlBuild:"Build", dlBuildName:"Nombre de la build", dlNew:"Nueva", dlDup:"Duplicar", dlDel:"Eliminar", dlDelQ:"¿Eliminar esta build?",
+  dlExport:"Exportar esta", dlExportAll:"Exportar todas", dlImport:"Importar", dlImported:n=>`${n} build(s) importada(s).`, dlImportErr:"Archivo no válido: no encontré builds en él.", dlDefName:n=>`Build ${n}`,
+  dlStartT:"Mi Digimon (opcional)", dlStartHint:"Déjalo vacío para empezar desde el Rookie más cercano al objetivo (DP 0, Lv 1).",
+  dlLv:"Nivel", dlMaxLv:"Nv máx", dlHas:"Habilidades que ya sabe (opcional)", dlWantT:"Habilidades que quiero", dlAdd:"Añadir",
+  dlFinal:"Digimon final", dlFinalPh:"opcional", dlModeT:"Cómo conseguir las habilidades",
+  dlModeMain:"Solo la línea principal", dlModeMainD:"Tu Digimon aprende cada habilidad convirtiéndose en la forma que la enseña. La ruta puede ser más larga, pero no depende de compañeros con habilidades.",
+  dlModePart:"Aceptar herencia del compañero", dlModePartD:"Se permite fusionar con un compañero que ya sabe la habilidad: el hijo hereda las habilidades de ambos padres. Ruta más corta, pero necesitas ese compañero con la habilidad aprendida.",
+  dlPDp:"DP de los compañeros", dlGo:"Armar ruta", dlRulesT:"Reglas usadas (código original del juego)",
+  dlRules:`<ul>
+    <li>DNA: el hijo nace con el <b>mayor DP de los padres + 1</b>, en Nv 1 (hijo Rookie), 11 (Champion), 21 (Ultimate) o 31 (Mega). En la práctica: C + cualquiera → Nv 1; U+U o U+M → Nv 11; M+M → Nv 21.</li>
+    <li>Nv máx del hijo = Nv del padre más alto + Nv del otro ÷ 5. Lleva a los padres al Nv máx antes del DNA para no perder niveles.</li>
+    <li>El hijo nace sabiendo su propia habilidad y la más fuerte de los padres que puede usar. Las demás habilidades que los padres <b>ya sabían</b> van a la cola; lo que solo estaba en la cola de los padres se pierde.</li>
+    <li>De la cola solo aprende habilidades de su etapa actual o inferior. Al llegar a un Nv terminado en 2, 3 o 4 aprende una parte (¼, ⅓ y ½ de la cola, +1); en los demás niveles aprende todo lo que pueda.</li>
+    <li>Evolución en Nv 11, 21 y 31; la nueva forma aprende su habilidad en el siguiente nivel.</li>
+    <li>Máximo 12 habilidades: si pasa, el juego pide elegir cuáles conservar.</li></ul>`,
+  dlNeedSome:"Elige al menos una habilidad o el Digimon final.", dlNoLearner:s=>`Ningún Digimon de los datos de la guía aprende “${s}”.`,
+  dlTooMany:"Pide como máximo 10 habilidades a la vez.", dlCalc:"Armando la ruta…", dlReady:"Tu Digimon ya es el Digimon final y ya sabe todas las habilidades pedidas.",
+  dlNone:"No encontré ruta (hasta 30 pasos). Prueba “Aceptar herencia del compañero”, subir el DP de los compañeros o pedir menos habilidades.",
+  dlTooBig:"La búsqueda quedó demasiado grande. Pide menos habilidades a la vez o indica el Digimon final.",
+  dlOver12:n=>`Son ${n} habilidades entre las que ya sabe y las pedidas: por encima de 12, el juego obliga a elegir 12 para conservar.`,
+  dlSummary:(st,d,e)=>`Ruta con <b>${st}</b> paso(s): ${d} DNA y ${e} evolución(es).`,
+  dlRepeat:n=>`↻ repetir ×${n}`, dlLearn:s=>`aprende ${s}`, dlQueue:(s,st)=>`${s} en cola (aprende como ${st})`, dlLost:s=>`pierde ${s}`,
+  dlBorn:lv=>`nace en Nv ${lv}`, dlEvoAt:(dp,lv)=>`evoluciona ${dp} · Nv ${lv}`, dlStart:"inicio", dlGoal:"objetivo",
+  dlLvWarn:"Antes de cada DNA, lleva a los padres al Nv máx: el Nv máx del hijo es el Nv del padre más alto + el Nv del otro ÷ 5.",
+  dlMaxLvBad:(mx,req)=>`El Nv máx ${mx} no llega al Nv ${req} para evolucionar.`,
+  dlStepsT:"Paso a paso",
+  dlSEvo:(a,b,lv,dp)=>`Sube ${a} al Nv ${lv} (DP ${dp}) para evolucionar a ${b}.`,
+  dlSDna:(a,p,c,dp,lv)=>`DNA de ${a} con ${p} → ${c} (DP ${dp}, nace en Nv ${lv}).`,
+  dlSLearn:(n,s)=>`${n} aprende ${s}.`, dlSQueue:s=>`${s} entra en la cola y se aprende al subir de nivel.`,
+  dlSWait:(s,st)=>`${s} queda en la cola hasta convertirse en ${st}; no hagas otro DNA antes o se pierde.`,
+  dlSRep:(n,t)=>`Repite ${n} veces: ${t}`, dlPartnerKnows:s=>`que ya sepa ${s}`, dlAnyPartner:"cualquiera de estos",
+  dlDrag:"La línea avanza a la derecha con cada evolución; en cada DNA aparece el compañero (+) y el hijo empieza la línea de abajo. Haz clic y arrastra dentro de la caja para moverte; haz clic en el nombre de un Digimon para abrir su ficha.",
+});
+Object.assign(I18N.id, {
+  tabDl:"Digimon Planner", dlTitle:"Digimon Planner",
+  dlHint:"Susun build: Digimon yang kamu punya, skill yang kamu inginkan, dan Digimon akhir. Planner menyusun rute evolusi dan DNA dengan urutan langkah paling sedikit.",
+  dlBuild:"Build", dlBuildName:"Nama build", dlNew:"Baru", dlDup:"Duplikat", dlDel:"Hapus", dlDelQ:"Hapus build ini?",
+  dlExport:"Ekspor ini", dlExportAll:"Ekspor semua", dlImport:"Impor", dlImported:n=>`${n} build diimpor.`, dlImportErr:"File tidak valid: tidak ada build di dalamnya.", dlDefName:n=>`Build ${n}`,
+  dlStartT:"Digimon saya (opsional)", dlStartHint:"Kosongkan untuk mulai dari Rookie terdekat ke tujuan (DP 0, Lv 1).",
+  dlLv:"Level", dlMaxLv:"Lv maks", dlHas:"Skill yang sudah dikuasai (opsional)", dlWantT:"Skill yang saya inginkan", dlAdd:"Tambah",
+  dlFinal:"Digimon akhir", dlFinalPh:"opsional", dlModeT:"Cara mendapatkan skill",
+  dlModeMain:"Hanya lini utama", dlModeMainD:"Digimon-mu mempelajari setiap skill dengan berubah menjadi bentuk yang mengajarkannya. Rutenya bisa lebih panjang, tetapi tidak bergantung pada partner yang punya skill.",
+  dlModePart:"Terima warisan partner", dlModePartD:"Boleh fusi dengan partner yang sudah menguasai skill: anak mewarisi skill kedua induk. Rute lebih pendek, tetapi kamu butuh partner itu dengan skill yang sudah dipelajari.",
+  dlPDp:"DP partner", dlGo:"Susun rute", dlRulesT:"Aturan yang dipakai (kode asli game)",
+  dlRules:`<ul>
+    <li>DNA: anak lahir dengan <b>DP tertinggi induk + 1</b>, di Lv 1 (anak Rookie), 11 (Champion), 21 (Ultimate) atau 31 (Mega). Praktisnya: C + apa saja → Lv 1; U+U atau U+M → Lv 11; M+M → Lv 21.</li>
+    <li>Lv maks anak = Lv induk tertinggi + Lv induk lain ÷ 5. Bawa induk ke Lv maks sebelum DNA agar tidak kehilangan level.</li>
+    <li>Anak lahir menguasai skill-nya sendiri dan skill terkuat induk yang bisa ia pakai. Skill lain yang <b>sudah dikuasai</b> induk masuk antrean; yang hanya ada di antrean induk hilang.</li>
+    <li>Dari antrean ia hanya mempelajari skill tahap saat ini atau di bawahnya. Saat mencapai Lv berakhiran 2, 3 atau 4 ia mempelajari sebagian (¼, ⅓ dan ½ antrean, +1); di level lain ia mempelajari semua yang bisa.</li>
+    <li>Evolusi di Lv 11, 21 dan 31; bentuk baru mempelajari skill-nya di level berikutnya.</li>
+    <li>Maksimal 12 skill: jika lebih, game meminta memilih mana yang disimpan.</li></ul>`,
+  dlNeedSome:"Pilih setidaknya satu skill atau Digimon akhir.", dlNoLearner:s=>`Tidak ada Digimon di data panduan yang mempelajari “${s}”.`,
+  dlTooMany:"Minta paling banyak 10 skill sekaligus.", dlCalc:"Menyusun rute…", dlReady:"Digimon-mu sudah menjadi Digimon akhir dan sudah menguasai semua skill yang diminta.",
+  dlNone:"Rute tidak ditemukan (sampai 30 langkah). Coba “Terima warisan partner”, naikkan DP partner atau minta lebih sedikit skill.",
+  dlTooBig:"Pencarian terlalu besar. Minta lebih sedikit skill sekaligus atau isi Digimon akhir.",
+  dlOver12:n=>`Total ${n} skill antara yang sudah dikuasai dan yang diminta: di atas 12, game mewajibkan memilih 12 untuk disimpan.`,
+  dlSummary:(st,d,e)=>`Rute dengan <b>${st}</b> langkah: ${d} DNA dan ${e} evolusi.`,
+  dlRepeat:n=>`↻ ulangi ×${n}`, dlLearn:s=>`mempelajari ${s}`, dlQueue:(s,st)=>`${s} di antrean (dipelajari sebagai ${st})`, dlLost:s=>`kehilangan ${s}`,
+  dlBorn:lv=>`lahir di Lv ${lv}`, dlEvoAt:(dp,lv)=>`berevolusi ${dp} · Lv ${lv}`, dlStart:"awal", dlGoal:"tujuan",
+  dlLvWarn:"Sebelum setiap DNA, bawa induk ke Lv maks: Lv maks anak adalah Lv induk tertinggi + Lv induk lain ÷ 5.",
+  dlMaxLvBad:(mx,req)=>`Lv maks ${mx} tidak mencapai Lv ${req} untuk berevolusi.`,
+  dlStepsT:"Langkah demi langkah",
+  dlSEvo:(a,b,lv,dp)=>`Naikkan ${a} ke Lv ${lv} (DP ${dp}) agar berevolusi menjadi ${b}.`,
+  dlSDna:(a,p,c,dp,lv)=>`DNA ${a} dengan ${p} → ${c} (DP ${dp}, lahir di Lv ${lv}).`,
+  dlSLearn:(n,s)=>`${n} mempelajari ${s}.`, dlSQueue:s=>`${s} masuk antrean dan dipelajari saat naik level.`,
+  dlSWait:(s,st)=>`${s} tetap di antrean sampai menjadi ${st}; jangan DNA lagi sebelum itu atau skill hilang.`,
+  dlSRep:(n,t)=>`Ulangi ${n} kali: ${t}`, dlPartnerKnows:s=>`yang sudah menguasai ${s}`, dlAnyPartner:"salah satu dari ini",
+  dlDrag:"Garis bergerak ke kanan setiap evolusi; di setiap DNA partner muncul (+) dan anak memulai garis di bawahnya. Klik dan seret di dalam kotak untuk bergerak; klik nama Digimon untuk membuka datanya.",
+});
+
+// textos do Lv máx garantido
+Object.assign(I18N.pt, {dlMaxLvMin:m=>`Lv máx ≥ ${m}`, dlPartLv:p=>`parceiro com Lv ${p} ou mais`,
+  dlSMax:(c,o,p)=>`Lv máx do filho ≥ ${c} (você no Lv ${o} e o parceiro no Lv ${p}; quanto mais alto o parceiro, maior o Lv máx).`,
+  dlMaxRule:"Se você informar o Lv máx, a rota não usa evolução acima dele. Quando falta nível para virar Ultimate (Lv 21) ou Mega (Lv 31), ela encaixa DNAs que sobem o Lv máx, contando o mínimo garantido: você no seu Lv máx e o parceiro no menor Lv do estágio dele (Champion 11, Ultimate 21, Mega 31)."});
+Object.assign(I18N.en, {dlMaxLvMin:m=>`Max Lv ≥ ${m}`, dlPartLv:p=>`partner at Lv ${p} or higher`,
+  dlSMax:(c,o,p)=>`Child's max Lv ≥ ${c} (you at Lv ${o} and the partner at Lv ${p}; the higher the partner, the higher the max Lv).`,
+  dlMaxRule:"If you set the max Lv, the route never uses an evolution above it. When the level is too low to become Ultimate (Lv 21) or Mega (Lv 31), it adds DNAs that raise the max Lv, counting the guaranteed minimum: you at your max Lv and the partner at the lowest Lv of its stage (Champion 11, Ultimate 21, Mega 31)."});
+Object.assign(I18N.es, {dlMaxLvMin:m=>`Nv máx ≥ ${m}`, dlPartLv:p=>`compañero con Nv ${p} o más`,
+  dlSMax:(c,o,p)=>`Nv máx del hijo ≥ ${c} (tú en Nv ${o} y el compañero en Nv ${p}; cuanto más alto el compañero, mayor el Nv máx).`,
+  dlMaxRule:"Si indicas el Nv máx, la ruta no usa evoluciones por encima de él. Cuando falta nivel para ser Ultimate (Nv 21) o Mega (Nv 31), añade DNAs que suben el Nv máx, contando el mínimo garantizado: tú en tu Nv máx y el compañero en el menor Nv de su etapa (Champion 11, Ultimate 21, Mega 31)."});
+Object.assign(I18N.id, {dlMaxLvMin:m=>`Lv maks ≥ ${m}`, dlPartLv:p=>`partner Lv ${p} atau lebih`,
+  dlSMax:(c,o,p)=>`Lv maks anak ≥ ${c} (kamu di Lv ${o} dan partner di Lv ${p}; makin tinggi partner, makin tinggi Lv maks).`,
+  dlMaxRule:"Jika kamu mengisi Lv maks, rute tidak memakai evolusi di atasnya. Saat level kurang untuk menjadi Ultimate (Lv 21) atau Mega (Lv 31), rute menambahkan DNA yang menaikkan Lv maks, dengan minimum terjamin: kamu di Lv maks-mu dan partner di Lv terendah tahapnya (Champion 11, Ultimate 21, Mega 31)."});
+
+// textos da Quality
+Object.assign(I18N.pt, {dlQ:"Manter a Quality",
+  dlQD:"A Quality do filho vem do pai de nível mais alto (no empate, fica a maior). Ligado: a rota só faz DNA com parceiros do mesmo estágio ou abaixo do seu Digimon, para o parceiro nunca ter Lv maior que o seu. A rota pode ficar mais longa.",
+  dlPartQ:(p,o)=> o!=null ? `parceiro com Lv entre ${p} e ${o} (mantém a Quality)` : `parceiro com Lv ${p} ou mais, sem passar o seu Lv (mantém a Quality)`,
+  dlSQ:"Para manter a Quality, o parceiro deve ter Lv igual ou menor que o do seu Digimon."});
+Object.assign(I18N.en, {dlQ:"Keep Quality",
+  dlQD:"The child's Quality comes from the higher-level parent (on a tie, the higher one is kept). On: the route only uses DNA partners of the same stage as your Digimon or lower, so the partner is never above your level. The route may get longer.",
+  dlPartQ:(p,o)=> o!=null ? `partner between Lv ${p} and ${o} (keeps Quality)` : `partner at Lv ${p} or higher, not above your Lv (keeps Quality)`,
+  dlSQ:"To keep the Quality, the partner must be at your Digimon's level or lower."});
+Object.assign(I18N.es, {dlQ:"Mantener la Calidad",
+  dlQD:"La Calidad del hijo viene del padre de mayor nivel (si empatan, queda la mayor). Activado: la ruta solo hace DNA con compañeros de la misma etapa que tu Digimon o inferior, para que el compañero nunca tenga más nivel que el tuyo. La ruta puede alargarse.",
+  dlPartQ:(p,o)=> o!=null ? `compañero con Nv entre ${p} y ${o} (mantiene la Calidad)` : `compañero con Nv ${p} o más, sin pasar tu Nv (mantiene la Calidad)`,
+  dlSQ:"Para mantener la Calidad, el compañero debe tener un Nv igual o menor que el de tu Digimon."});
+Object.assign(I18N.id, {dlQ:"Pertahankan Kualitas",
+  dlQD:"Kualitas anak berasal dari induk dengan level lebih tinggi (jika sama, yang lebih tinggi dipakai). Aktif: rute hanya DNA dengan partner tahap yang sama atau lebih rendah dari Digimon-mu, agar Lv partner tidak pernah melebihi milikmu. Rute bisa lebih panjang.",
+  dlPartQ:(p,o)=> o!=null ? `partner Lv antara ${p} dan ${o} (kualitas tetap)` : `partner Lv ${p} atau lebih, tidak melebihi Lv-mu (kualitas tetap)`,
+  dlSQ:"Agar Kualitas tetap, Lv partner harus sama atau lebih rendah dari Lv Digimon-mu."});
+
+Object.assign(I18N.pt, {pQD:"Manter a Quality: em cada DNA a rota só usa parceiros do mesmo estágio ou abaixo do Digimon atual, para o parceiro não ter Lv maior que o seu (a Quality do filho vem do pai de Lv mais alto). Pode deixar a rota mais longa."});
+Object.assign(I18N.en, {pQD:"Keep Quality: at each DNA the route only uses partners of the same stage as the current Digimon or lower, so the partner isn't above your level (the child's Quality comes from the higher-level parent). It may make the route longer."});
+Object.assign(I18N.es, {pQD:"Mantener la Calidad: en cada DNA la ruta solo usa compañeros de la misma etapa que el Digimon actual o inferior, para que el compañero no tenga más nivel que el tuyo (la Calidad del hijo viene del padre de mayor nivel). Puede alargar la ruta."});
+Object.assign(I18N.id, {pQD:"Pertahankan Kualitas: di setiap DNA rute hanya memakai partner tahap yang sama atau lebih rendah dari Digimon saat ini, agar Lv partner tidak melebihi milikmu (kualitas anak berasal dari induk dengan Lv lebih tinggi). Rute bisa lebih panjang."});
+
+// ----- dados das builds (navegador) -----
+const DL_KEY = "dw2guia.builds", DL_CUR = "dw2guia.buildCur";
+const dlNewBuild = n => ({id:newId(), name:T("dlDefName", n), digi:"", dp:0, lv:null, maxlv:null, has:[], want:[], final:"", mode:"main", pdp:0, q:true});
+const dlClean = b => ({id:b.id||newId(), name:String(b.name||"Build").slice(0,60), digi:String(b.digi||""), dp:cleanDp(b.dp), lv:cleanLv(b.lv), maxlv:cleanLv(b.maxlv),
+  has:(Array.isArray(b.has)?b.has:[]).map(String).filter(s=>SK.has(s)), want:(Array.isArray(b.want)?b.want:[]).map(String).filter(s=>SK.has(s)),
+  final:String(b.final||""), mode:b.mode==="part"?"part":"main", pdp:cleanDp(b.pdp), q:b.q!==false});
+let DLB = [], dlCur = null, dlLast = null, dlDelArm = null;
+try { const s = JSON.parse(localStorage.getItem(DL_KEY)||"[]"); if (Array.isArray(s)) DLB = s.map(dlClean); dlCur = localStorage.getItem(DL_CUR); } catch(e) {}
+if (!DLB.length) DLB = [dlNewBuild(1)];
+if (!DLB.some(b=>b.id===dlCur)) dlCur = DLB[0].id;
+const dlB = () => DLB.find(b=>b.id===dlCur);
+const dlSave = () => { try { localStorage.setItem(DL_KEY, JSON.stringify(DLB)); localStorage.setItem(DL_CUR, dlCur); } catch(e) {} };
+const dlMsg = h => { $("#dlMsg").innerHTML = h ? `<div class="msg" style="font-size:12.5px">${h}</div>` : ""; };
+
+function dlFillForm(){
+  const b = dlB();
+  $("#dlSel").innerHTML = DLB.map(x=>`<option value="${esc(x.id)}"${x.id===dlCur?" selected":""}>${esc(x.name)}</option>`).join("");
+  $("#dlName").value = b.name; $("#dlDigi").value = b.digi; $("#dlDp").value = b.dp; $("#dlLv").value = b.lv??""; $("#dlMax").value = b.maxlv??"";
+  $("#dlFinal").value = b.final; $("#dlPdp").value = b.pdp;
+  document.querySelectorAll('input[name="dlMode"]').forEach(r=>r.checked = r.value===b.mode);
+  $("#dlQ").checked = b.q !== false;
+  dlChips();
+}
+function dlChips(){
+  const b = dlB();
+  const chip = (s,f) => `<span class="dlchip">${esc(s)}<button class="x" data-rmsk="${esc(s)}" data-f="${f}" aria-label="×">×</button></span>`;
+  $("#dlWantChips").innerHTML = b.want.map(s=>chip(s,"want")).join("");
+  $("#dlHasChips").innerHTML = b.has.map(s=>chip(s,"has")).join("");
+}
+function dlReadForm(){
+  const b = dlB();
+  b.name = $("#dlName").value.trim() || b.name; b.digi = $("#dlDigi").value.trim(); b.dp = cleanDp($("#dlDp").value);
+  b.lv = cleanLv($("#dlLv").value); b.maxlv = cleanLv($("#dlMax").value); b.final = $("#dlFinal").value.trim();
+  b.pdp = cleanDp($("#dlPdp").value); b.q = $("#dlQ").checked; b.mode = document.querySelector('input[name="dlMode"]:checked')?.value==="part" ? "part" : "main";
+  dlSave();
+}
+function dlAddSkill(f, inp){
+  const s = resolveSkill($(inp).value); if (!s) return;
+  const b = dlB(); if (!b[f].includes(s)) b[f].push(s); $(inp).value = ""; dlSave(); dlChips();
+}
+
+// ----- busca -----
+const DL_DPC = 21, DL_MAXD = 30, DL_CAP = 600000;
+function dlPlan(b){
+  const W = [...new Set(b.want)].filter(s=>SK.has(s));
+  const fin = resolve(b.final), start = resolve(b.digi);
+  if (!W.length && !fin) return {err:T("dlNeedSome")};
+  if (W.length > 10) return {err:T("dlTooMany")};
+  for (const s of W) if (!(learners.get(s)||[]).length) return {err:T("dlNoLearner", esc(s))};
+  const k = W.length, ALL = (1<<k)-1, M = 1<<k, bit = new Map(W.map((s,j)=>[s,1<<j]));
+  const rankOf = i => STAGES.indexOf(D.get(N[i])?.st);
+  const skRank = s => { let r = STAGES.indexOf(SK.get(s)?.st);
+    if (r<0){ const l = (learners.get(s)||[]).map(n=>STAGES.indexOf(D.get(n)?.st)).filter(x=>x>=0); r = l.length ? Math.min(...l) : 0; } return r; };
+  const wr = W.map(skRank);
+  const ownC = new Map(); const own = i => { if (ownC.has(i)) return ownC.get(i); let m=0; const d=D.get(N[i]);
+    for (const s of [d?.sk, ...(d?.skx||[])]) if (s && bit.has(s)) m |= bit.get(s); ownC.set(i,m); return m; };
+  const hasBits = b.has.reduce((m,s)=>m|(bit.get(s)||0), 0);
+  const promote = (K,Q,r) => { for (let j=0;j<k;j++) if ((Q>>j&1) && wr[j]<=r){ K|=1<<j; Q&=~(1<<j); } return [K,Q]; };
+  const dnaKQ = (PK,c) => { const cr = rankOf(c); let K = own(c), Q = 0;
+    for (let j=0;j<k;j++) if (PK>>j&1){ if (wr[j]<=cr) K|=1<<j; else Q|=1<<j; } return [K, Q & ~K]; };
+  const optC = new Map();
+  const opts = i => { if (optC.has(i)) return optC.get(i); const g = new Map();
+    for (const [p,r] of (byParent.get(i)||[])){ const pb = b.mode==="part" ? own(p) : 0, pr = Math.max(1, rankOf(p)), key = (r*2048+pb)*4+pr;
+      (g.get(key) || g.set(key,{r,pb,pr,ps:[]}).get(key)).ps.push(p); }
+    const l = [...g.values()]; l.forEach(o=>o.ps.sort((x,y)=>N[x].localeCompare(N[y]))); optC.set(i,l); return l; };
+  // mx = Lv máx garantido do Digimon da rota (até 31; 31 = já alcança qualquer evolução). Começa no Lv máx informado.
+  // No DNA, o mínimo garantido considera você no seu Lv máx e o parceiro no menor Lv do estágio dele (Champion 11, Ultimate 21, Mega 31).
+  const key = (i,dp,K,Q,mx) => ((((i*(DL_DPC+1)+dp)*M+K)*M+Q)*32)+mx;
+  const mx0 = start && b.maxlv ? Math.min(31, b.maxlv) : 31;
+  const childMax = (mx, pr) => { if (mx>=31) return 31; const P = DL_CHILD_LV[pr]; return Math.min(31, Math.max(mx,P) + Math.floor(Math.min(mx,P)/5)); };
+  const goal = (i,K) => (!fin || N[i]===fin) && K===ALL;
+  const prev = new Map(), st = new Map(); let q = [];
+  const push = (i,dp,K,Q,mx,pk,edge) => { const kk = key(i,dp,K,Q,mx); if (st.has(kk)) return null; st.set(kk,[i,dp,K,Q,mx]); prev.set(kk,[pk,edge]); q.push(kk); return kk; };
+  if (start){ const i0 = IDX.get(start); push(i0, Math.min(DL_DPC,b.dp), own(i0)|hasBits, 0, mx0, null, null); }
+  else DATA.digis.forEach(d=>{ if (d.st==="Rookie" && d.n!=="No Rookie Form"){ const i=IDX.get(d.n); push(i, 0, own(i)|hasBits, 0, 31, null, null); } });
+  for (const kk of q){ const [i,,K] = st.get(kk); if (goal(i,K)) return {done:true}; }
+  let found = null;
+  for (let depth=0; depth<DL_MAXD && q.length && !found; depth++){
+    const nq = []; const cur = q; q = nq;
+    for (const kk of cur){
+      const [i,dp,K,Q,mx] = st.get(kk);
+      const lvOk = (EVO_LV[D.get(N[i])?.st]||0) <= mx;   // o Lv máx garantido alcança o Lv dessa evolução?
+      for (const e of (lvOk ? (evoFrom.get(N[i])||[]) : [])){ if (!dpOk(e,dp)) continue; const j = IDX.get(e.to);
+        const [K2,Q2] = promote(K | own(j), Q & ~own(j), rankOf(j));
+        const nk = push(j, dp, K2, Q2, mx, kk, {kind:"evo", e}); if (nk!=null && goal(j,K2)){ found = nk; break; } }
+      if (found) break;
+      if (!FUSP.has(i)) continue;
+      const nd = Math.min(DL_DPC, Math.max(dp, Math.min(DL_DPC,b.pdp)) + 1);
+      for (const o of opts(i)){ if (b.q && (o.pr > rankOf(i) || DL_CHILD_LV[o.pr] > mx)) continue;   // manter a Quality: parceiro não pode ter Lv maior que o seu
+        const c = dnaChild(o.r, nd); const [K2,Q2] = dnaKQ(K | o.pb, c);
+        const nk = push(c, nd, K2, Q2, childMax(mx, o.pr), kk, {kind:"dna", o, c}); if (nk!=null && goal(c,K2)){ found = nk; break; } }
+      if (found) break;
+      if (st.size > DL_CAP) return {err:T("dlTooBig")};
+    }
+  }
+  if (!found) return {err:T("dlNone")};
+  const path = []; for (let kk = found; kk!=null; ){ const [pk, edge] = prev.get(kk); path.unshift({kk, s:st.get(kk), edge}); kk = pk; }
+  return {W, wr, path};
+}
+
+// ----- desenho -----
+const DL_CHILD_LV = [1, 11, 21, 31];
+function dlBuildItems(b, res){
+  const {W, wr, path} = res, k = W.length;
+  const names = m => W.filter((_,j)=>m>>j&1);
+  let dpReal = b.dp, lv = b.lv || 1, mx = b.maxlv || null;
+  if (!resolve(b.digi)) { dpReal = 0; lv = 1; mx = null; }
+  const items = [];
+  path.forEach((p, n) => {
+    const [i,, K, Q] = p.s, e = p.edge, prevS = n ? path[n-1].s : null;
+    const node = {i, K, Q, learned:[], queued:[], lost:[], lvTxt:"", warn:""};
+    if (!e){ node.dp = dpReal; node.lvTxt = `Lv ${lv}` + (mx!=null ? ` · ${T("dlMaxLv")} ${mx}` : ""); node.learned = names(K); }
+    else if (e.kind==="evo"){
+      const req = EVO_LV[D.get(N[prevS[0]])?.st] || 0; if (mx!=null && mx<req) node.warn = T("dlMaxLvBad", mx, req);
+      lv = Math.max(lv, req); node.dp = dpReal; node.edge = {kind:"ev", req, e:e.e};
+      node.learned = names(K & ~prevS[2]); node.queued = names(Q & ~prevS[3]);
+    } else {
+      const P = DL_CHILD_LV[e.o.pr] || 11, own = mx;
+      if (mx!=null) mx = Math.min(99, Math.max(mx,P) + Math.floor(Math.min(mx,P)/5));
+      dpReal = Math.max(dpReal, b.pdp) + 1; lv = DL_CHILD_LV[STAGES.indexOf(D.get(N[i])?.st)] || 1;
+      node.dp = dpReal; node.lvTxt = T("dlBorn", lv) + (mx!=null ? " · " + T("dlMaxLvMin", mx) : "");
+      node.edge = {kind:"dna", ps:e.o.ps, pb:names(e.o.pb), from:prevS[0], pr:e.o.pr, P, mxOwn:own, mxChild:mx, q:b.q!==false};
+      node.learned = names(K & ~prevS[2]); node.queued = names(Q);
+      node.lost = names(prevS[3] & ~(K|Q));
+    }
+    node.lv = lv; items.push(node);
+  });
+  items[items.length-1].goal = true;
+  // ciclos repetidos (ex.: DNA para subir DP) viram um bloco "↻ ×n"
+  const same = (a,c) => a.i===c.i && (a.edge?.kind)===(c.edge?.kind) && (a.edge?.kind!=="dna" || a.edge.ps[0]===c.edge.ps[0]);
+  const quiet = it => !it.learned.length && !it.queued.length && !it.lost.length && !it.warn;
+  const out = []; let x = 0;
+  while (x < items.length){
+    let best = null;
+    for (let p=1; p<=4 && x+1+p<=items.length; p++){
+      let c = 1;
+      while (x+1+(c+1)*p <= items.length){ let ok = true;
+        for (let t=0;t<p;t++){ const A = items[x+1+t], B = items[x+1+c*p+t]; if (!same(A,B) || !quiet(B)) { ok=false; break; } }
+        if (!ok) break; c++; }
+      if (c>=2 && (!best || c*p > best.c*best.p)) best = {p, c};
+    }
+    out.push(items[x]);
+    if (best && items.slice(x+1, x+1+best.p).every(quiet)){
+      const seg = items.slice(x+1, x+1+best.p), last = items[x+best.c*best.p];
+      out.push({block:true, seg, times:best.c, dpFrom:items[x].dp, dpTo:last.dp, i:last.i, edge:{kind:"rep"}});
+      x += best.c*best.p;
+      out[out.length-1].end = last; out.push(Object.assign({}, last, {edge:{kind:"after"}}));
+    }
+    x++;
+  }
+  return out;
+}
+const dlNameList = (ps, max=3) => ps.slice(0,max).map(p=>link(N[p])).join(", ") + (ps.length>max ? ` <i>(+${ps.length-max})</i>` : "");
+function dlCard(it, isStart){
+  const n = N[it.i], d = D.get(n);
+  const badges = it.learned.map(s=>`<div class="dlb ok">✓ ${esc(s)}</div>`).join("")
+    + it.queued.map(s=>`<div class="dlb q">⏳ ${esc(T("dlQueue", s, STAGES[skRankG(s)]))}</div>`).join("")
+    + it.lost.map(s=>`<div class="dlb lost">✗ ${esc(T("dlLost", s))}</div>`).join("");
+  return `<div class="gcard dlcard${isStart?" own":""}${it.goal?" goal":""}"><div class="gn">${pic(n)} ${link(n)}</div>
+    <div class="gs">${stageTag(d?.st)} ${tyTag(n)} <span class="dp">DP ${it.dp}</span></div>
+    ${it.lvTxt?`<div class="dlsub">${esc(it.lvTxt)}</div>`:""}${badges}${it.warn?`<div class="dlb lost">⚠ ${esc(it.warn)}</div>`:""}</div>`;
+}
+const skRankG = s => { let r = STAGES.indexOf(SK.get(s)?.st); if (r<0){ const l=(learners.get(s)||[]).map(n=>STAGES.indexOf(D.get(n)?.st)).filter(x=>x>=0); r = l.length?Math.min(...l):0; } return r; };
+function dlEdgeLabel(it){
+  const e = it.edge; if (!e) return `<div class="glbl">${T("dlStart")}</div>`;
+  if (e.kind==="ev") return `<div class="glbl ev">${esc(T("dlEvoAt", dpTxt(e.e), e.req))}</div>`;
+  if (e.kind==="dna") return `<div class="glbl dna">DNA + ${dlNameList(e.ps)}${e.pb.length?` · ${esc(T("dlPartnerKnows", e.pb.join(", ")))}`:""}</div>`;
+  if (e.kind==="rep") return `<div class="glbl dna">${esc(T("dlRepeat", it.times))}</div>`;
+  return `<div class="glbl ev">→</div>`;
+}
+function dlRenderPlan(){
+  const out = $("#dlOut"); if (!dlLast){ out.innerHTML = ""; return; }
+  const {b, res} = dlLast;
+  if (res.err){ out.innerHTML = `<div class="msg">${res.err}</div>`; return; }
+  if (res.done){ out.innerHTML = `<div class="msg">${T("dlReady")}</div>`; return; }
+  const items = dlBuildItems(b, res);
+  const nDna = res.path.filter(p=>p.edge?.kind==="dna").length, nEvo = res.path.filter(p=>p.edge?.kind==="evo").length;
+  // linhas: evolução anda para a direita; no DNA aparece "+ parceiro" e o filho começa uma linha nova à esquerda
+  const blockCard = it => `<div class="gcard dlcard dlrep"><div class="gn">${pic(N[it.seg[0].i])} ${pic(N[it.seg[it.seg.length-1].i])}</div>
+    <div class="dlsub">${it.seg.map(s=>esc(N[s.i])).join(" → ")}</div><div class="dlsub"><span class="dp">DP ${it.dpFrom} → ${it.dpTo}</span></div></div>`;
+  const partnerCard = e => { const p = N[e.ps[0]];
+    return `<div class="gcard dlcard"><div class="gn">${pic(p)} ${link(p)}</div><div class="gs">${stageTag(D.get(p)?.st)} ${tyTag(p)}</div>
+      ${e.ps.length>1?`<div class="dlsub">${esc(T("or").trim())} ${dlNameList(e.ps.slice(1), 3)}</div>`:""}
+      ${e.q?`<div class="dlsub dlqok">◆ ${esc(T("dlPartQ", e.P, e.mxOwn))}</div>`:e.mxChild!=null?`<div class="dlsub">${esc(T("dlPartLv", e.P))}</div>`:""}
+      ${e.pb.length?`<div class="dlb q">${esc(T("dlPartnerKnows", e.pb.join(", ")))}</div>`:""}</div>`; };
+  const rows = [[]];
+  items.forEach((it, n) => {
+    const card = it.block ? blockCard(it) : dlCard(it, n===0);
+    if (n===0){ rows[0].push(`<div class="dlnode">${card}</div>`); return; }
+    const e = it.edge;
+    if (e.kind==="dna"){
+      rows[rows.length-1].push(`<div class="dlplus"><span class="dllbl dna">DNA</span><b>+</b></div><div class="dlnode dlpart">${partnerCard(e)}</div>`);
+      rows.push([`<div class="dlnode dlfirst">${card}</div>`]);
+    } else {
+      const lbl = e.kind==="ev" ? esc(T("dlEvoAt", dpTxt(e.e), e.req)) : e.kind==="rep" ? esc(T("dlRepeat", it.times)) : "";
+      rows[rows.length-1].push(`<div class="dlarrow"><span class="dllbl ${e.kind==="rep"?"dna":"ev"}">${lbl}</span><b>⇨</b></div><div class="dlnode">${card}</div>`);
+    }
+  });
+  const timeline = `<div class="dltl2">${rows.map((r,ri)=>`<div class="dlrow"${ri<rows.length-1?' data-next="1"':""}>${r.join("")}</div>`).join("")}<svg class="dllinks" aria-hidden="true"></svg></div>`;
+  const W = res.W, over = W.length + dlB().has.filter(s=>!W.includes(s)).length;
+  // passo a passo
+  const steps = []; let lastName = null;
+  items.forEach((it, n) => {
+    const nm = link(N[it.i]);
+    if (n && it.edge.kind==="ev") steps.push(T("dlSEvo", link(N[items[n-1].i]), nm, it.edge.req, it.dp));
+    if (n && it.edge.kind==="dna") steps.push(T("dlSDna", link(N[items[n-1].i]), `${it.edge.ps.length>1?T("dlAnyPartner")+": ":""}${dlNameList(it.edge.ps, 8)}${it.edge.pb.length?" ("+esc(T("dlPartnerKnows", it.edge.pb.join(", ")))+")":""}`, nm, it.dp, DL_CHILD_LV[STAGES.indexOf(D.get(N[it.i])?.st)]||1) + (it.edge.mxChild!=null ? " " + T("dlSMax", it.edge.mxChild, it.edge.mxOwn, it.edge.P) : "") + (it.edge.q ? " " + T("dlSQ") : ""));
+    if (it.block) steps.push(T("dlSRep", it.times, it.seg.map(s=>esc(N[s.i])).join(" → ")) + ` (DP ${it.dpFrom} → ${it.dpTo})`);
+    if (!it.block && it.edge?.kind!=="after"){
+      it.learned.forEach(s=>{ if (n) steps.push(T("dlSLearn", nm, esc(s))); });
+      it.queued.forEach(s=>{ const r = skRankG(s); steps.push(r <= STAGES.indexOf(D.get(N[it.i])?.st) ? T("dlSQueue", esc(s)) : T("dlSWait", esc(s), STAGES[r])); });
+    }
+  });
+  out.innerHTML = `<div style="margin-bottom:8px">${T("dlSummary", res.path.length-1, nDna, nEvo)}</div>`
+    + (over>12 ? `<div class="msg" style="margin-bottom:8px;font-size:12.5px">${T("dlOver12", over)}</div>` : "")
+    + (nDna ? `<div class="muted" style="font-size:12px;margin-bottom:6px">⚠ ${T("dlLvWarn")}</div>` : "")
+    + `<div class="muted" style="font-size:12px;margin:2px 0 6px">${T("dlDrag")}</div>`
+    + `<div class="czwrap"><div class="gwrap dltl">${timeline}</div></div>`
+    + `<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--muted)">${T("dlStepsT")}</summary><ol class="gsteps">${steps.map(s=>`<li>${s}</li>`).join("")}</ol></details>`;
+  requestAnimationFrame(dlDrawLinks);
+}
+// seta do parceiro do DNA até o filho, que começa a linha de baixo (desce, volta pela esquerda e entra no filho)
+function dlDrawLinks(){
+  const tl = document.querySelector("#dlOut .dltl2"); if (!tl || !tl.offsetWidth) return;
+  const svg = tl.querySelector("svg.dllinks"), base = tl.getBoundingClientRect(), rows = [...tl.querySelectorAll(".dlrow")];
+  svg.setAttribute("width", tl.scrollWidth); svg.setAttribute("height", tl.scrollHeight);
+  let paths = "";
+  rows.forEach((r, i) => {
+    if (!r.dataset.next || !rows[i+1]) return;
+    const parts = r.querySelectorAll(".dlpart"), p = parts[parts.length-1], f = rows[i+1].querySelector(".dlfirst"); if (!p || !f) return;
+    const a = p.getBoundingClientRect(), b = f.getBoundingClientRect(), rb = r.getBoundingClientRect(), R = 10;
+    const x1 = a.left + a.width/2 - base.left, y1 = a.bottom - base.top + 2;
+    const ym = rb.bottom - base.top + (b.top - rb.bottom)/2, x0 = 10;
+    const y2 = b.top + Math.min(b.height/2, 40) - base.top, x2 = b.left - base.left - 4;
+    paths += `<path class="dllink" marker-end="url(#dlarr)" d="M${x1},${y1} V${ym-R} Q${x1},${ym} ${x1-R},${ym} H${x0+R} Q${x0},${ym} ${x0},${ym+R} V${y2-R} Q${x0},${y2} ${x0+R},${y2} H${x2}"/>`;
+  });
+  svg.innerHTML = `<defs><marker id="dlarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--accent2)"/></marker></defs>${paths}`;
+}
+// redesenha quando a aba aparece ou a janela muda de tamanho
+const dlRO = new ResizeObserver(() => dlDrawLinks()); dlRO.observe($("#dlOut"));
+window.addEventListener("resize", () => dlDrawLinks());
+function dlRun(){
+  dlReadForm(); const b = JSON.parse(JSON.stringify(dlB()));
+  $("#dlOut").innerHTML = `<div class="msg">${T("dlCalc")}</div>`;
+  setTimeout(()=>{ dlLast = {b, res: dlPlan(b)}; dlRenderPlan(); const o = $("#dlOut"); centerCascades && o.querySelectorAll(".czwrap .gwrap").forEach(w=>w.scrollLeft=0); }, 20);
+}
+
+// ----- eventos -----
+$("#dlGo").onclick = dlRun;
+["#dlName","#dlDigi","#dlDp","#dlLv","#dlMax","#dlFinal","#dlPdp"].forEach(s=>$(s).addEventListener("change", ()=>{ dlReadForm(); if (s==="#dlName") dlFillForm(); }));
+document.querySelectorAll('input[name="dlMode"]').forEach(r=>r.addEventListener("change", dlReadForm));
+$("#dlQ").addEventListener("change", dlReadForm);
+$("#dlWantAdd").onclick = () => dlAddSkill("want", "#dlWantIn");
+$("#dlHasAdd").onclick = () => dlAddSkill("has", "#dlHasIn");
+$("#dlWantIn").addEventListener("keydown", e=>{ if (e.key==="Enter"){ e.preventDefault(); dlAddSkill("want", "#dlWantIn"); } });
+$("#dlHasIn").addEventListener("keydown", e=>{ if (e.key==="Enter"){ e.preventDefault(); dlAddSkill("has", "#dlHasIn"); } });
+["#dlWantChips","#dlHasChips"].forEach(s=>$(s).addEventListener("click", e=>{ const x = e.target.closest("[data-rmsk]"); if (!x) return;
+  const b = dlB(); b[x.dataset.f] = b[x.dataset.f].filter(v=>v!==x.dataset.rmsk); dlSave(); dlChips(); }));
+$("#dlSel").onchange = () => { dlReadForm(); dlCur = $("#dlSel").value; dlSave(); dlLast = null; dlFillForm(); dlRenderPlan(); dlMsg(""); };
+$("#dlNew").onclick = () => { dlReadForm(); const b = dlNewBuild(DLB.length+1); DLB.push(b); dlCur = b.id; dlSave(); dlLast = null; dlFillForm(); dlRenderPlan(); };
+$("#dlDup").onclick = () => { dlReadForm(); const b = Object.assign(JSON.parse(JSON.stringify(dlB())), {id:newId()}); b.name = (b.name+" (2)").slice(0,60); DLB.push(b); dlCur = b.id; dlSave(); dlFillForm(); };
+$("#dlDel").onclick = () => { const btn = $("#dlDel");
+  if (!dlDelArm){ btn.textContent = T("dlDelQ"); btn.style.color = btn.style.borderColor = "var(--bad)";
+    dlDelArm = setTimeout(()=>{ dlDelArm = null; btn.textContent = T("dlDel"); btn.style.color = btn.style.borderColor = ""; }, 4000); return; }
+  clearTimeout(dlDelArm); dlDelArm = null; btn.textContent = T("dlDel"); btn.style.color = btn.style.borderColor = "";
+  DLB = DLB.filter(b=>b.id!==dlCur); if (!DLB.length) DLB = [dlNewBuild(1)]; dlCur = DLB[0].id; dlSave(); dlLast = null; dlFillForm(); dlRenderPlan(); };
+const dlDownload = (obj, name) => { try { const url = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type:"application/json"}));
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 1000); } catch(e) {} };
+const dlFileName = s => (s||"build").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40) || "build";
+$("#dlExp").onclick = () => { dlReadForm(); const b = dlB(); dlDownload({app:"dw2guia-builds", v:1, builds:[b]}, `dw2-build-${dlFileName(b.name)}.json`); };
+$("#dlExpAll").onclick = () => { dlReadForm(); dlDownload({app:"dw2guia-builds", v:1, builds:DLB}, "dw2-builds.json"); };
+$("#dlImp").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+  rd.onload = () => { try { const j = JSON.parse(rd.result); const list = Array.isArray(j) ? j : Array.isArray(j.builds) ? j.builds : (j.want||j.digi ? [j] : []);
+      if (!list.length) throw 0; const ids = new Set(DLB.map(b=>b.id));
+      const add = list.map(dlClean).map(b=>{ if (ids.has(b.id)) b.id = newId(); return b; }); DLB.push(...add); dlCur = add[0].id; dlSave(); dlLast = null; dlFillForm(); dlRenderPlan(); dlMsg(T("dlImported", add.length));
+    } catch(err) { dlMsg(T("dlImportErr")); } e.target.value = ""; };
+  rd.readAsText(f); });
+function dlRenderAll(){ dlFillForm(); dlRenderPlan(); }
+dlFillForm();
+
 // ---------- troca de idioma ----------
 function applyLang(){
   document.documentElement.lang = LANG==="pt" ? "pt-BR" : LANG;
@@ -2077,7 +2817,7 @@ function renderAll(){
   renderDList(); if(curDigi) selectDigi(curDigi);
   renderE(); renderT(); renderC(); renderQ(); renderW();
   if(planCache.res) drawP(resolve($("#pHave").value),resolve($("#pWant").value)); else renderP();
-  renderS(); renderCol(); renderCh(); renderElAll(); renderSp();
+  renderS(); renderCol(); renderCh(); renderElAll(); renderSp(); dlRenderAll();
 }
 $("#lang").onclick = e => { const l=e.target.dataset.l; if(!l||l===LANG) return;
   LANG=l; try{ localStorage.setItem("dw2guia.lang", l); }catch(err){}
